@@ -1,0 +1,107 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Custom styles for dates in the range */
+.react-calendar__tile--range {
+  background-color: #666DFF !important; /* Light green background */
+ 
+}
+
+.deliverableBox {
+  border: 3px solid rgb(112, 109, 255) !important;
+  border-radius: 10px;
+  background-color: #fcfcfc;
+  padding: 10px 6px;
+ }
+/* Removes Default Link formatting from Full Calendar*/
+a.fc-daygrid-day-number{
+    color:black;
+    text-decoration:none;
+}
+
+a.fc-col-header-cell-cushion{
+    color:black;
+    text-decoration:none;
+    padding: 16px 4px !important;
+}
+
+.fc .fc-daygrid-body-unbalanced .fc-daygrid-day-events {
+  min-height: 8em !important;
+}
+.fc .fc-daygrid-day-top{
+  border-bottom: 0.7px solid rgba(157, 154, 154, 0.2);;
+}
+
+/* .table-striped{
+  color: '' !important;
+} */
+.input_field_signup {
+  
+    height: 42px!important;
+   
+}
+.input_field {
+    
+    height: 42px!important;
+   
+}
+.reset_input_div {
+    box-shadow: rgb(0 0 0 / 10%) 0px 0px 10px 0px, rgb(0 0 0 / 10%) 0px 0px 1px 0px;
+    width: 35vw!important;
+    height: 45px;
+    font-family: 'Roboto Medium';
+    border-radius: 5px;
+    padding-left: 10px;
+}
+.reset_input_field {
+    
+    height: 42px!important;
+    
+}
+.react-tel-input .form-control {
+    position: relative;
+    font-size: 14px;
+    letter-spacing: .01rem;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-left: 16px!important;
+    margin-left: 10px!important;
+    background: #FFFFFF;
+    border: 1px solid #CACACA;
+    border-radius: 5px;
+    line-height: 25px;
+    height: 49px!important;
+    margin-left: 42px!important;
+    width: 87% !important;
+    outline: none;
+}
+.react-tel-input .selected-flag .arrow {
+    position: relative;
+    top: 50%;
+    margin-top: -2px;
+    left: 8px!important;
+    width: 0;
+    height: 0;
+    border-left: 3px solid transparent;
+    border-right: 3px solid transparent;
+    border-top: 4px solid #555;
+}
+.Text16N {
+    font-family: 'Roboto Medium';
+    font-style: normal;
+    font-size: 16px;
+    color: #131313;
+    margin-bottom: 12px!important;
+}
+

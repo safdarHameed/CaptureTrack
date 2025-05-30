@@ -1,0 +1,419 @@
+@import'../node_modules/react-toastify/dist/ReactToastify.css';
+
+@font-face {
+  font-family: "Roboto Regular";
+  src: url("./assets/fonts/Roboto-Regular.ttf");
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Merienda:wght@500&display=swap');
+
+@font-face {
+  font-family: "Roboto Medium";
+  src: url("./assets/fonts/Roboto-Medium.ttf");
+}
+
+@font-face {
+  font-family: "Roboto Light";
+  src: url("./assets/fonts/Roboto-Light.ttf");
+}
+
+@font-face {
+  font-family: "Roboto Bold";
+  src: url("./assets/fonts/Roboto-Bold.ttf");
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  /* decrease the width */
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #aaa;
+  /* default color */
+  border-radius: 10px;
+  /* round corners */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #888;
+  /* default hover color */
+}
+
+::-webkit-scrollbar-track {
+  background-color: #efeeee;
+  /* default background color */
+}
+
+
+.cklientrow {
+  background-color: #EFF0F5 !important;
+}
+
+.merienda-medium {
+  font-family: "Merienda", cursive;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  color: #5f5435;
+}
+
+.sticky-column-prewed {
+  position: sticky;
+  left: 0;
+  z-index: 100 !important;
+  background-color: white;
+}
+
+.fc-h-event {
+  background-color: transparent !important;
+  border: none !important;
+}
+.table-responsive{
+  min-height: 400px !important;
+}
+.sticky-column-prewed+.sticky-column-prewed {
+  left: 100px;
+  /*This needs to be adjusted based on the actual width of the first column*/
+}
+
+.sticky-column {
+  position: sticky;
+  left: 0;
+  z-index: 100 !important;
+  background-color: white;
+}
+
+.sticky-column+.sticky-column {
+  left: 140px;
+  /*This needs to be adjusted based on the actual width of the first column*/
+}
+
+.widthForFiltersViewClient {
+  width: 50%;
+  margin-top: -60px;
+  margin-bottom: 30px;
+}
+
+.widthViewClient {
+  width: 70%;
+}
+
+.widthForFilters {
+  max-width: 300px;
+  margin-top: -60px;
+  margin-bottom: 30px;
+}
+
+@media (max-width : 991px) {
+  .widthViewClient {
+    width: 100% !important;
+  }
+}
+
+.transition-calendar {
+  transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+  opacity: 0;
+  transform: translateY(-10px);
+  /* Initial position above */
+  visibility: hidden;
+}
+
+.transition-calendar.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+  /* Move to the original position */
+  visibility: visible;
+}
+
+.transition-calendar.fade-out {
+  opacity: 0;
+  transform: translateY(-10px);
+  /* Move back up when hiding */
+  visibility: hidden;
+}
+
+@media only screen and (max-width: 500px) {
+
+  .widthForFilters {
+    width: 300px !important;
+    margin-top: 0px;
+    margin-bottom: 0px;
+  }
+
+  .widthForFiltersViewClient {
+    width: 50% !important;
+    margin-top: 0px;
+    margin-bottom: 0px;
+  }
+
+
+ 
+.bg-slight {
+  background-color: #dbdbdb;
+}
+  .sticky-column {
+    position: relative;
+    left: 0px !important
+  }
+  .sticky-column-prewed {
+    position: relative;
+    left: 0px !important;
+  }
+
+}
+
+.calendar-container {
+  margin-top: 30px;
+}
+
+.react-calendar {
+  width: 400px;
+  max-width: 100%;
+  background: #FFFFFF;
+  border-radius: 8px;
+  box-shadow: 0px 1.76571px 8.82857px rgba(0, 0, 0, 0.25);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.125em;
+  border: #FFFFFF;
+  padding: 10px;
+}
+
+.react-calendar__navigation button {
+  color: #6f48eb;
+  min-width: 44px;
+  background: none;
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+.react-calendar__navigation button:enabled:hover,
+.react-calendar__navigation button:enabled:focus {
+  background-color: #f8f8fa;
+}
+
+.react-calendar__navigation button[disabled] {
+  background-color: #f0f0f0;
+}
+
+abbr[title] {
+  text-decoration: none;
+}
+.connectGBtn {
+  font-family: 'Poppins Medium';
+  border-radius: 30px;
+  padding: 0px 12px;
+  border: 2px solid #666DFF;
+  margin-top: -6px;
+}
+
+/* .react-calendar__month-view__days__day--weekend {
+  color: #d10000;
+ } */
+.react-calendar__tile:enabled:hover,
+.react-calendar__tile:enabled:focus {
+  background: #f8f8fa;
+  color: #6f48eb;
+  border-radius: 6px;
+}
+
+.react-calendar__tile--now {
+  background: #6f48eb33;
+  border-radius: 50%;
+  font-weight: bold;
+  color: white;
+}
+
+.react-calendar--selectRange .react-calendar__tile--hover {
+  background-color: #f8f8fa;
+}
+
+.wrapperClassName {
+  padding: 10px;
+  height: 300px;
+  border: lightgray solid;
+  border-radius: 10px;
+}
+
+.react-calendar__tile--range {
+  background: #f8f8fa;
+  color: white;
+  border-radius: 0;
+}
+
+.react-calendar__tile--rangeStart {
+  /* background: #6f48eb; */
+  color: white;
+  border-radius: 6px;
+}
+
+.react-calendar__tile--rangeEnd {
+  border-radius: 6px;
+  background: #6f48eb;
+  color: white;
+}
+
+.textPrimary {
+  color: #666DFF !important;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.highlight1 {
+  background: #f84e4e !important;
+  border-radius: 50%;
+  color: white;
+}
+
+.highlight2 {
+  background: #add8e6 !important;
+  border-radius: 50%;
+  color: white;
+}
+
+.highlight3 {
+  background: #fff065 !important;
+  border-radius: 50%;
+  color: white;
+}
+
+.spinner {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 9px solid;
+  border-color: #d5d5da;
+  border-right-color: #5c63ed;
+  animation: spinner-d3wgkg 1s infinite linear;
+}
+
+.tooltip-arrow,
+.arrow {
+  display: none !important;
+}
+
+@keyframes spinner-d3wgkg {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.smallSpinner {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: conic-gradient(#0000 10%, #ffffff);
+  -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 3.8px), #000 0);
+  animation: spinner-zp9dbg 1s infinite linear;
+}
+
+@keyframes spinner-zp9dbg {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.highlight4 {
+  background: #87cefa;
+  border-radius: 50%;
+  color: white;
+}
+
+.highlight5 {
+  background: #20b2aa !important;
+  border-radius: 50%;
+  color: white;
+}
+
+.highlight6 {
+  background: #ffa07a;
+  border-radius: 50%;
+  color: white;
+}
+
+.btnWidth {
+  width: 90px;
+}
+
+.imgRadius {
+  border-radius: 10px;
+}
+
+.pro-sidebar>.pro-sidebar-inner>.pro-sidebar-layou {
+  margin-right: -20px !important;
+}
+
+.mobile-side-back {
+  height: 100% !important;
+}
+
+.highlight7 {
+  background: #00fa9a;
+  border-radius: 50%;
+  color: white;
+}
+
+.table-responsive {
+  padding-bottom: 20px !important;
+}
+
+.highlight8 {
+  background: #ffe4e1;
+  border-radius: 50%;
+  color: white;
+}
+
+.highlight9 {
+  background: #da70d6;
+  border-radius: 50%;
+  color: white;
+}
+
+.highlight10 {
+  background: #fff5ee;
+  border-radius: 50%;
+  color: white;
+}
+
+.highlight11 {
+  background: #87ceeb;
+  border-radius: 50%;
+  color: white;
+}
+
+.highlight12 {
+  background: #f5deb3;
+  border-radius: 50%;
+  color: white;
+}
+
+.highlight13 {
+  background: #f0f8ff;
+  border-radius: 50%;
+  color: white;
+}
+
+.highlight14 {
+  background: #ff7f50;
+  border-radius: 50%;
+  color: white;
+}
+
+.Collapsible {
+  z-index: 20;
+  border-radius: 10px;
+  color: #AEAEAE;
+  background: transparent;
+}
+
+.Collapsible_Open {
+  background: #666DFF;
+  color: white;
+}
+
+.Collapsible__trigger {
+  font-size: 12px;
+  font-family: "Roboto Medium";
+}
