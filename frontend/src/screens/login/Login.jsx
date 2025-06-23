@@ -125,10 +125,12 @@ const Login = () => {
           margin: 20px;
           padding: 40px;
           animation: slideInLeft 0.8s ease-out;
+          
         }
 
         .image-container {
-          position: relative;
+          position: fixed;
+          width: 50%;
           z-index: 1;
           display: flex;
           align-items: center;
@@ -382,8 +384,8 @@ const Login = () => {
 
         .signup-section {
           text-align: center;
-          margin-top: 50px;
-          padding-top: 40px;
+          margin-top: 20px;
+          padding-top: 20px;
           border-top: 1px solid #e9ecef;
         }
 

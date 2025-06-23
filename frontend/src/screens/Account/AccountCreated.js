@@ -81,7 +81,7 @@ function AccountCreated() {
         </div>
 
       </div>
-      <div className="d-flex justify-content-center my-2">
+      {/* <div className="d-flex justify-content-center my-2">
         <div
           style={{
             width: "270px",
@@ -96,7 +96,7 @@ function AccountCreated() {
           </button>
           <span>Last : {dayjs(recentBackup?.date).format('YYYY-MM-DD')}</span>
         </div>
-      </div>
+      </div> */}
     </>
   );
 }

@@ -160,12 +160,13 @@ const Signup = (props) => {
           margin: 20px;
           padding: 40px;
           animation: slideInRight 0.8s ease-out;
-          max-height: 100vh;
-          overflow-y: auto;
+          // max-height: 100vh;
+          // overflow-y: auto;
         }
 
         .image-container {
-          position: relative;
+          position: fixed;
+          width: 42%;
           z-index: 1;
           display: flex;
           align-items: center;

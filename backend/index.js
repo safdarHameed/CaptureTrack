@@ -71,7 +71,7 @@ app.use('/', DailyTaskRouter);
 app.use('/eventOptions', EventOptionsRouter);
 app.use('/deliverableOptions', DeliverableOptionsRouter);
 app.use('/Whatsapp', WhatsappRouter);
-applyBackupSchedule()
+// applyBackupSchedule()
 
 
 

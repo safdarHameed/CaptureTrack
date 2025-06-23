@@ -76,13 +76,13 @@ function ProfileHeader() {
               className="d-flex align-items-center justify-content-between"
               style={{ width: "95%" }}
             >
-              {currentUser?.rollSelect !== "Client" && (
+              {/* {currentUser?.rollSelect !== "Client" && (
                 <div className="d-flex align-items-center">
                   <img alt="" src={locate} className="marginrightsmall" />
-                  {/* <p className="title_profile">{userData?.currentAddress}</p> */}
+                  <p className="title_profile">{userData?.currentAddress}</p>
                   <p className="title_profile">India</p>
                 </div>
-              )}
+              )} */}
               <div className="d-flex align-items-center">
                 <img alt="" src={mail} className="marginrightsmall" />
                 <p className="title_profile">{userData?.email}</p>
@@ -93,44 +93,45 @@ function ProfileHeader() {
                 <p className="title_profile">{userData?.phoneNo}</p>
               </div>
               }
-              {currentUser?.rollSelect !== "Client" && (
+              {/* {currentUser?.rollSelect !== "Client" && (
                 <div className="d-flex align-items-center">
                   <img alt="" src={ID} className="marginrightsmall" />
                   <p className="title_profile">ID Card</p>
                 </div>
-              )}
+              )} */}
             </div>
           </div>
           <div className="line linestyle" />
           {currentUser?.rollSelect !== "Client" && (
             <>
             
-          <div className="padding_leftSmall rowalign mtsmall">
+          <div style={{ minHeight : '42px'}} className="padding_leftSmall rowalign mtsmall">
             <div
               className="d-flex align-items-center justify-content-between"
               style={{ width: "95%" }}
             >
               <div>
                 <div className="Text12Semi">
-                  Sub Role
+                  {/* Sub Role  */}
+                  
                 </div>
                 <div className=" mtsmall d-flex">
-                  {userData?.subRole?.length > 0 ?
+                  {/* {userData?.subRole?.length > 0 ?
                     userData?.subRole?.map((role, index) => (
                       <div key={index} className="mx-1">
                         {role}{index < userData?.subRole?.length - 1 ? "," : null}
                       </div>
                     ))
                     : "Not Selected"
-                  }
+                  } */}
                 </div>
               </div>
               <div>
                 <div className="Text12Semi">
-                  EMP NO
+                  {/* EMP NO */}
                 </div>
                 <div className=" mtsmall">
-                  {userData?.employeeNumber}
+                  {/* {userData?.employeeNumber} */}
                 </div>
               </div>
             </div>

@@ -13,7 +13,7 @@ import { TiGroupOutline } from "react-icons/ti";
 
 export const adminMenuOptions = [
   {
-    path: "/admin/accounts/count",
+    path: "/admin/accounts/users",
     text: "Accounts",
     icon: (active) => (
       <MdOutlineManageAccounts
@@ -37,13 +37,13 @@ export const adminMenuOptions = [
       />
     ),
   },
-  {
-    path: "/admin/whatsapp",
-    text: "Whatsapp",
-    icon: (active) => (
-      <FaWhatsapp className={`fs-4 ${active ? "text-white" : "text-black"}`} />
-    ),
-  },
+  // {
+  //   path: "/admin/whatsapp",
+  //   text: "Whatsapp",
+  //   icon: (active) => (
+  //     <FaWhatsapp className={`fs-4 ${active ? "text-white" : "text-black"}`} />
+  //   ),
+  // },
 ];
 
 export const managerMenuOptions = [
@@ -125,15 +125,15 @@ export const managerMenuOptions = [
   //     },
   //   ],
   // },
-  {
-    path: "/attendance",
-    text: "Attendance",
-    icon: (active) => (
-      <MdOutlineCoPresent
-        className={`fs-4 ${active ? "text-white" : "text-black"}`}
-      />
-    ),
-  },
+  // {
+  //   path: "/attendance",
+  //   text: "Attendance",
+  //   icon: (active) => (
+  //     <MdOutlineCoPresent
+  //       className={`fs-4 ${active ? "text-white" : "text-black"}`}
+  //     />
+  //   ),
+  // },
   {
     text: "Tasks",
     icon: (active) => (
@@ -186,15 +186,15 @@ export const productionManagerMenuOptions = [
       },
     ],
   },
-  {
-    path: "/attendance",
-    text: "Attendance",
-    icon: (active) => (
-      <MdOutlineCoPresent
-        className={`fs-4 ${active ? "text-white" : "text-black"}`}
-      />
-    ),
-  },
+  // {
+  //   path: "/attendance",
+  //   text: "Attendance",
+  //   icon: (active) => (
+  //     <MdOutlineCoPresent
+  //       className={`fs-4 ${active ? "text-white" : "text-black"}`}
+  //     />
+  //   ),
+  // },
 ];
 export const shooterMenuOptions = [
   {
@@ -241,15 +241,15 @@ export const shooterMenuOptions = [
       },
     ],
   },
-  {
-    path: "/attendance",
-    text: "Attendance",
-    icon: (active) => (
-      <MdOutlineCoPresent
-        className={`fs-4 ${active ? "text-white" : "text-black"}`}
-      />
-    ),
-  },
+  // {
+  //   path: "/attendance",
+  //   text: "Attendance",
+  //   icon: (active) => (
+  //     <MdOutlineCoPresent
+  //       className={`fs-4 ${active ? "text-white" : "text-black"}`}
+  //     />
+  //   ),
+  // },
   {
     text: "Tasks",
     icon: (active) => (
@@ -321,15 +321,15 @@ export const editorMenuOptions = [
       },
     ],
   },
-  {
-    path: "/attendance",
-    text: "Attendance",
-    icon: (active) => (
-      <MdOutlineCoPresent
-        className={`fs-4 ${active ? "text-white" : "text-black"}`}
-      />
-    ),
-  },
+  // {
+  //   path: "/attendance",
+  //   text: "Attendance",
+  //   icon: (active) => (
+  //     <MdOutlineCoPresent
+  //       className={`fs-4 ${active ? "text-white" : "text-black"}`}
+  //     />
+  //   ),
+  // },
 ];
 
 export const clientMenuOptions = [
