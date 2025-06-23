@@ -12,6 +12,9 @@ dotenv.config({ path: "./config.env" });
 // const DB = 'mongodb+srv://developersafdar:shutterDown@cluster0.zein9x3.mongodb.net/shutterDown';
 const DB = 'mongodb+srv://safdarstudent:pevY3dTdEIFXyOKi@cluster0.p7xmqqy.mongodb.net/CaptureTrack';
 
+// const DB = 'mongodb://127.0.0.1:27017/CaptureTrack';
+
+
 // const DB = "mongodb://127.0.0.1:27017/shutterDown";
 
 

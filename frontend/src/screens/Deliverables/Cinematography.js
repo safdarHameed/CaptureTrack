@@ -117,7 +117,7 @@ function Cinematography(props) {
   const getAllWhatsappTextHandler = async () => {
     const res = await getAllWhatsappText();
     const newEditorStateAlbum = loadEditorContent(
-      res.data[0].albumTextGetImmutable
+      res.data[0]?.albumTextGetImmutable
     );
     const newEditorStatecinematography = loadEditorContent(
       res.data[0].cinematographyTextGetImmutable

@@ -75,12 +75,12 @@ function ClientHeader(props) {
     menuList: (defaultStyles) => ({ ...defaultStyles, zIndex: 9999 }), // Set a higher zIndex
     menuPortal: (defaultStyles) => ({ ...defaultStyles, zIndex: 9999 }), // Set a higher zIndex
   };
-  const route = window.location.href.split("/MyProfile");
+  const route = window.location.href.split("/profile");
 
   useEffect(() => {
     if (
-      route[1] &&
-      route[1]?.startsWith("/Tasks/DailyTasks") &&
+      route[0] &&
+      route[0]?.includes("/tasks/daily-tasks") &&
       currentUser?.rollSelect === "Manager"
     ) {
       fetchClientsData();
@@ -125,7 +125,8 @@ function ClientHeader(props) {
       setChildFilterNauman((prevState) => [...prevState, obj]);
     }
   };
-
+  console.log(route);
+  
   const handleParentFilter = (value) => {
     if (
       value === "All" ||
@@ -171,7 +172,7 @@ function ClientHeader(props) {
             </div>
           )}
           {currentUser?.rollSelect === "Manager" &&
-          route[1]?.startsWith("/Tasks/DailyTasks") ? (
+          route[0]?.includes("/tasks/daily-tasks") ? (
             <>
               <div
                 style={{ backgroundColor: "#666DFF" }}
