@@ -99,6 +99,15 @@ const uploadDeliverableContent = async (req, res) => {
         uploadedFiles.push(contentFile);
       }
 
+      // Check if this is the first file for this deliverable
+      const contentCount = await DeliverableContentModel.countDocuments({ deliverable: deliverableId });
+      if (contentCount === uploadedFiles.length) { // means before this upload, there were 0 files
+        await DeliverableModel.findByIdAndUpdate(
+          deliverableId,
+          { $set: { firstDeliveryDate: new Date() } }
+        );
+      }
+
       res.status(201).json({
         message: 'Files uploaded successfully',
         files: uploadedFiles

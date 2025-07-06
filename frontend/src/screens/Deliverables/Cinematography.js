@@ -154,7 +154,7 @@ function Cinematography(props) {
               <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
             </tr>
           );
-        } else if(currentUser?.rollSelect === "Client") {
+        } else if (currentUser?.rollSelect === "Client") {
           return (
             <tr style={{ backgroundColor: "rgb(102, 109, 255)" }}>
               <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
@@ -188,96 +188,96 @@ function Cinematography(props) {
   const filterOptions =
     currentUser?.rollSelect === "Manager"
       ? [
-          {
-            title: "Deliverable",
-            id: 1,
-            filters: [
-              {
-                title: "Promo",
-                id: 1,
-              },
-              {
-                title: "Reel",
-                id: 2,
-              },
-              {
-                title: "Long Film",
-                id: 3,
-              },
-              {
-                title: "Performance Film",
-                id: 4,
-              },
-            ],
-          },
-          {
-            title: "Assigned Editor",
-            id: 2,
-            filters: editors && [
-              ...editors?.map((editor, i) => {
-                return { title: editor.firstName, id: i + 3 };
-              }),
-              { title: "Unassigned Editor", id: editors.length + 3 },
-            ],
-          },
+        {
+          title: "Deliverable",
+          id: 1,
+          filters: [
+            {
+              title: "Promo",
+              id: 1,
+            },
+            {
+              title: "Reel",
+              id: 2,
+            },
+            {
+              title: "Long Film",
+              id: 3,
+            },
+            {
+              title: "Performance Film",
+              id: 4,
+            },
+          ],
+        },
+        {
+          title: "Assigned Editor",
+          id: 2,
+          filters: editors && [
+            ...editors?.map((editor, i) => {
+              return { title: editor.firstName, id: i + 3 };
+            }),
+            { title: "Unassigned Editor", id: editors.length + 3 },
+          ],
+        },
 
-          {
-            title: "Current Status",
-            id: 6,
-            filters: [
-              {
-                title: "Yet to Start",
-                id: 2,
-              },
-              {
-                title: "In Progress",
-                id: 3,
-              },
-              {
-                title: "Completed",
-                id: 4,
-              },
-            ],
-          },
-        ]
+        {
+          title: "Current Status",
+          id: 6,
+          filters: [
+            {
+              title: "Yet to Start",
+              id: 2,
+            },
+            {
+              title: "In Progress",
+              id: 3,
+            },
+            {
+              title: "Completed",
+              id: 4,
+            },
+          ],
+        },
+      ]
       : [
-          {
-            title: "Deliverable",
-            id: 1,
-            filters: [
-              {
-                title: "Promo",
-                id: 2,
-              },
-              {
-                title: "Reel",
-                id: 3,
-              },
-              {
-                title: "Long Film",
-                id: 4,
-              },
-            ],
-          },
-          {
-            title: "Current Status",
-            id: 6,
-            filters: [
-              {
-                title: "Yet to Start",
-                id: 2,
-              },
-              {
-                title: "In Progress",
-                id: 3,
-              },
-              {
-                title: "Completed",
-                id: 4,
-              },
-            ],
-          },
-        ];
+        {
+          title: "Deliverable",
+          id: 1,
+          filters: [
+            {
+              title: "Promo",
+              id: 2,
+            },
+            {
+              title: "Reel",
+              id: 3,
+            },
+            {
+              title: "Long Film",
+              id: 4,
+            },
+          ],
+        },
+        {
+          title: "Current Status",
+          id: 6,
+          filters: [
+            {
+              title: "Yet to Start",
+              id: 2,
+            },
+            {
+              title: "In Progress",
+              id: 3,
+            },
+            {
+              title: "Completed",
+              id: 4,
+            },
+          ],
+        },
+      ];
 
   // Define priority for parentTitle
   const priority = {
@@ -373,9 +373,9 @@ function Cinematography(props) {
         if (obj.parentTitle == "Deliverable") {
           conditionDeliverable = conditionDeliverable
             ? conditionDeliverable +
-              " || deliverable.deliverableName === '" +
-              obj.title +
-              "'"
+            " || deliverable.deliverableName === '" +
+            obj.title +
+            "'"
             : "deliverable.deliverableName === '" + obj.title + "'";
         } else if (obj.parentTitle == "Assigned Editor") {
           if (obj.title === "Unassigned Editor") {
@@ -385,9 +385,9 @@ function Cinematography(props) {
           } else {
             conditionEditor = conditionEditor
               ? conditionEditor +
-                " || deliverable.editor?.firstName === '" +
-                obj.title +
-                "'"
+              " || deliverable.editor?.firstName === '" +
+              obj.title +
+              "'"
               : " deliverable.editor?.firstName === '" + obj.title + "'";
           }
         } else if (obj.parentTitle == "Current Status") {
@@ -653,8 +653,8 @@ function Cinematography(props) {
                         );
                         setMonthForData(
                           months[currentDate.getMonth()] +
-                            " " +
-                            currentDate.getFullYear()
+                          " " +
+                          currentDate.getFullYear()
                         );
                         setUpdateData(!updateData);
                       }}
@@ -671,25 +671,25 @@ function Cinematography(props) {
               responsive
               className="tableViewClient"
               style={
-                currentUser?.rollSelect === "Manager" 
+                currentUser?.rollSelect === "Manager"
                   ? { width: "150%", marginTop: "15px" }
                   : { width: "100%", marginTop: "15px" }
               }
             >
               <thead>
                 {currentUser?.rollSelect === "Editor" ||
-                currentUser?.rollSelect === "Shooter" ? (
+                  currentUser?.rollSelect === "Shooter" ? (
                   <tr className="logsHeader Text16N1">
                     <th className="tableBody">Client</th>
                     <th className="tableBody">Deliverables</th>
                     <th className="tableBody">Editor</th>
                     <th className="tableBody">Editor Deadline</th>
                     <th className="tableBody">Status</th>
-                   
+
                     <th className="tableBody">Content Management</th>
                     <th className="tableBody">Save</th>
                   </tr>
-                ) : currentUser?.rollSelect === "Manager"  ? (
+                ) : currentUser?.rollSelect === "Manager" ? (
                   <tr className="logsHeader Text16N1">
                     <th className="tableBody sticky-column">Client</th>
                     <th className="tableBody">Deliverables</th>
@@ -717,14 +717,14 @@ function Cinematography(props) {
                     <th className="tableBody">First Delivery Date</th>
                     <th className="tableBody">Completion Date</th>
                     <th className="tableBody">Status</th>
-                   
-                   
+
+
                     <th className="tableBody">Client Revisions</th>
                     <th className="tableBody">Client Ratings</th>
                     <th className="tableBody">Content Management</th>
                     <th className="tableBody">Save</th>
                   </tr>
-                ) : currentUser?.rollSelect === "Client"  ? (
+                ) : currentUser?.rollSelect === "Client" ? (
                   <tr className="logsHeader Text16N1">
                     <th className="tableBody sticky-column">Booking</th>
                     <th className="tableBody">Deliverables</th>
@@ -748,10 +748,10 @@ function Cinematography(props) {
                       )}
                     </th>
                     <th className="tableBody">Deadline</th>
-                   
+
                     <th className="tableBody">Status</th>
-                   
-                    
+
+
                     <th className="tableBody">Booking Revisions</th>
                     <th className="tableBody">Booking Ratings</th>
                     <th className="tableBody">Content Management</th>
@@ -827,9 +827,9 @@ function Cinematography(props) {
                               value={
                                 deliverable?.editor
                                   ? {
-                                      value: deliverable?.editor?.firstName,
-                                      label: deliverable?.editor?.firstName,
-                                    }
+                                    value: deliverable?.editor?.firstName,
+                                    label: deliverable?.editor?.firstName,
+                                  }
                                   : null
                               }
                               name="editor"
@@ -871,9 +871,9 @@ function Cinematography(props) {
                               dayjs(
                                 new Date(deliverable?.date).setDate(
                                   new Date(deliverable?.date).getDate() +
-                                    getrelevantDeadline(
-                                      deliverable?.deliverableName
-                                    )
+                                  getrelevantDeadline(
+                                    deliverable?.deliverableName
+                                  )
                                 )
                               ).isBefore(dayjs().startOf("day")) &&
                               (deliverable.status === "Yet to Start" ||
@@ -883,9 +883,9 @@ function Cinematography(props) {
                             {dayjs(
                               new Date(deliverable?.date).setDate(
                                 new Date(deliverable?.date).getDate() +
-                                  getrelevantDeadline(
-                                    deliverable?.deliverableName
-                                  )
+                                getrelevantDeadline(
+                                  deliverable?.deliverableName
+                                )
                               )
                             ).format("DD-MMM-YYYY")}
                           </td>
@@ -919,15 +919,15 @@ function Cinematography(props) {
                               value={
                                 deliverable?.companyDeadline
                                   ? dayjs(deliverable?.companyDeadline).format(
-                                      "YYYY-MM-DD"
-                                    )
+                                    "YYYY-MM-DD"
+                                  )
                                   : ""
                               }
                               min={
                                 deliverable?.date
                                   ? dayjs(deliverable?.date).format(
-                                      "YYYY-MM-DD"
-                                    )
+                                    "YYYY-MM-DD"
+                                  )
                                   : ""
                               }
                             />
@@ -939,7 +939,14 @@ function Cinematography(props) {
                               paddingBottom: "15px",
                             }}
                           >
-                            <input
+                            {
+                              deliverable?.firstDeliveryDate
+                                ? dayjs(
+                                  deliverable?.firstDeliveryDate
+                                ).format("YYYY-MM-DD")
+                                : "Not Set"
+                            }
+                            {/* <input
                               type="date"
                               name="firstDeliveryDate"
                               className="dateInput"
@@ -965,7 +972,7 @@ function Cinematography(props) {
                                     )
                                   : ""
                               }
-                            />
+                            /> */}
                           </td>
                           <td
                             className="tableBody Text14Semi primary2 tablePlaceContent"
@@ -989,15 +996,15 @@ function Cinematography(props) {
                               value={
                                 deliverable?.finalDeliveryDate
                                   ? dayjs(
-                                      deliverable?.finalDeliveryDate
-                                    ).format("YYYY-MM-DD")
+                                    deliverable?.finalDeliveryDate
+                                  ).format("YYYY-MM-DD")
                                   : ""
                               }
                               min={
                                 deliverable?.date
                                   ? dayjs(deliverable?.date).format(
-                                      "YYYY-MM-DD"
-                                    )
+                                    "YYYY-MM-DD"
+                                  )
                                   : ""
                               }
                             />
@@ -1013,9 +1020,9 @@ function Cinematography(props) {
                               value={
                                 deliverable?.status
                                   ? {
-                                      value: deliverable?.status,
-                                      label: deliverable?.status,
-                                    }
+                                    value: deliverable?.status,
+                                    label: deliverable?.status,
+                                  }
                                   : null
                               }
                               name="Status"
@@ -1041,8 +1048,8 @@ function Cinematography(props) {
                               required
                             />
                           </td>
-                          
-                         
+
+
                           <td
                             style={{
                               paddingTop: "15px",
@@ -1096,9 +1103,9 @@ function Cinematography(props) {
                               value={
                                 deliverable?.clientRating
                                   ? {
-                                      value: deliverable?.clientRating,
-                                      label: deliverable?.clientRating,
-                                    }
+                                    value: deliverable?.clientRating,
+                                    label: deliverable?.clientRating,
+                                  }
                                   : null
                               }
                               name="clientRating"
@@ -1212,8 +1219,8 @@ function Cinematography(props) {
                           >
                             {deliverable?.editor
                               ? deliverable?.editor?.firstName +
-                                " " +
-                                deliverable?.editor?.firstName
+                              " " +
+                              deliverable?.editor?.firstName
                               : "Not Assigned"}
                             {/* <Select
                               value={
@@ -1263,9 +1270,9 @@ function Cinematography(props) {
                               dayjs(
                                 new Date(deliverable?.date).setDate(
                                   new Date(deliverable?.date).getDate() +
-                                    getrelevantDeadline(
-                                      deliverable?.deliverableName
-                                    )
+                                  getrelevantDeadline(
+                                    deliverable?.deliverableName
+                                  )
                                 )
                               ).isBefore(dayjs().startOf("day")) &&
                               (deliverable.status === "Yet to Start" ||
@@ -1275,13 +1282,13 @@ function Cinematography(props) {
                             {dayjs(
                               new Date(deliverable?.date).setDate(
                                 new Date(deliverable?.date).getDate() +
-                                  getrelevantDeadline(
-                                    deliverable?.deliverableName
-                                  )
+                                getrelevantDeadline(
+                                  deliverable?.deliverableName
+                                )
                               )
                             ).format("DD-MMM-YYYY")}
                           </td>
-                         
+
                           <td
                             style={{
                               paddingTop: "15px",
@@ -1290,10 +1297,10 @@ function Cinematography(props) {
                             className="tableBody Text14Semi primary2 tablePlaceContent"
                           >
                             {deliverable?.status}
-                            
+
                           </td>
-                          
-                          
+
+
                           <td
                             style={{
                               paddingTop: "15px",
@@ -1302,7 +1309,7 @@ function Cinematography(props) {
                             className="tableBody tablePlaceContent"
                           >
                             {deliverable?.clientRevision ? deliverable?.clientRevision : '0'}
-                            
+
                           </td>
                           <td
                             style={{
@@ -1316,9 +1323,9 @@ function Cinematography(props) {
                               value={
                                 deliverable?.clientRating
                                   ? {
-                                      value: deliverable?.clientRating,
-                                      label: deliverable?.clientRating,
-                                    }
+                                    value: deliverable?.clientRating,
+                                    label: deliverable?.clientRating,
+                                  }
                                   : null
                               }
                               name="clientRating"
@@ -1383,122 +1390,122 @@ function Cinematography(props) {
                       )}
                       {(currentUser?.rollSelect === "Editor" ||
                         currentUser?.rollSelect === "Shooter") && (
-                        <tr
-                          style={{
-                            background: "#EFF0F5",
-                            borderRadius: "8px",
-                          }}
-                        >
-                          <td
+                          <tr
                             style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                            }}
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                          >
-                            {deliverable?.client?.brideName}
-                            <br />
-                            <img alt="" src={Heart} />
-                            <br />
-                            {deliverable?.client?.groomName}
-                            {checkForSameDayEdit(deliverable) && (
-                              <>
-                                <br />
-                                <MdPhotoCameraFront className="fs-4" />
-                                {/* <span className="text-primary fw-bold">Same Day Edit</span> */}
-                              </>
-                            )}
-                          </td>
-                          <td
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
+                              background: "#EFF0F5",
+                              borderRadius: "8px",
                             }}
                           >
-                            <div>
-                              {deliverable?.deliverableName}{" "}
-                              {deliverable?.delivNumber}
-                            </div>
-                          </td>
-                          <td
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                            }}
-                          >
-                            {deliverable?.editor?.firstName}
-                          </td>
-                          <td
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                            }}
-                          >
-                            {deliverable?.companyDeadline &&
-                              dayjs(deliverable?.companyDeadline).isBefore(
-                                dayjs().startOf("day")
-                              ) &&
-                              (deliverable.status === "Yet to Start" ||
-                                deliverable.status === "In Progress") && (
-                                <IoWarning className="text-danger fs-5 me-2" />
-                              )}
-                            {deliverable?.companyDeadline ? dayjs(deliverable?.companyDeadline).format(
-                              "DD-MMM-YYYY"
-                            ) : 'Not Set'}
-                          </td>
-                          <td
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                            }}
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                          >
-                            {deliverable?.status}
-                          </td>
-                          
-                          <td
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                            }}
-                          >
-                            <Button
-                              color="primary"
-                              size="sm"
-                              onClick={() => handleContentManage(deliverable)}
-                              style={{ fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}
+                            <td
+                              style={{
+                                paddingTop: "15px",
+                                paddingBottom: "15px",
+                              }}
+                              className="tableBody Text14Semi primary2 tablePlaceContent"
                             >
-                              Manage Content
-                            </Button>
-                          </td>
-                          <td
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                            }}
-                          >
-                            <button
-                              className="btn btn-primary "
-                              onClick={(e) =>
-                                updatingIndex === null && handleSaveData(index)
-                              }
-                            >
-                              {updatingIndex === index ? (
-                                <div className="w-100">
-                                  <div class="smallSpinner mx-auto"></div>
-                                </div>
-                              ) : (
-                                "Save"
+                              {deliverable?.client?.brideName}
+                              <br />
+                              <img alt="" src={Heart} />
+                              <br />
+                              {deliverable?.client?.groomName}
+                              {checkForSameDayEdit(deliverable) && (
+                                <>
+                                  <br />
+                                  <MdPhotoCameraFront className="fs-4" />
+                                  {/* <span className="text-primary fw-bold">Same Day Edit</span> */}
+                                </>
                               )}
-                            </button>
-                          </td>
-                        </tr>
-                      )}
+                            </td>
+                            <td
+                              className="tableBody Text14Semi primary2 tablePlaceContent"
+                              style={{
+                                paddingTop: "15px",
+                                paddingBottom: "15px",
+                              }}
+                            >
+                              <div>
+                                {deliverable?.deliverableName}{" "}
+                                {deliverable?.delivNumber}
+                              </div>
+                            </td>
+                            <td
+                              className="tableBody Text14Semi primary2 tablePlaceContent"
+                              style={{
+                                paddingTop: "15px",
+                                paddingBottom: "15px",
+                              }}
+                            >
+                              {deliverable?.editor?.firstName}
+                            </td>
+                            <td
+                              className="tableBody Text14Semi primary2 tablePlaceContent"
+                              style={{
+                                paddingTop: "15px",
+                                paddingBottom: "15px",
+                              }}
+                            >
+                              {deliverable?.companyDeadline &&
+                                dayjs(deliverable?.companyDeadline).isBefore(
+                                  dayjs().startOf("day")
+                                ) &&
+                                (deliverable.status === "Yet to Start" ||
+                                  deliverable.status === "In Progress") && (
+                                  <IoWarning className="text-danger fs-5 me-2" />
+                                )}
+                              {deliverable?.companyDeadline ? dayjs(deliverable?.companyDeadline).format(
+                                "DD-MMM-YYYY"
+                              ) : 'Not Set'}
+                            </td>
+                            <td
+                              style={{
+                                paddingTop: "15px",
+                                paddingBottom: "15px",
+                              }}
+                              className="tableBody Text14Semi primary2 tablePlaceContent"
+                            >
+                              {deliverable?.status}
+                            </td>
+
+                            <td
+                              className="tableBody Text14Semi primary2 tablePlaceContent"
+                              style={{
+                                paddingTop: "15px",
+                                paddingBottom: "15px",
+                              }}
+                            >
+                              <Button
+                                color="primary"
+                                size="sm"
+                                onClick={() => handleContentManage(deliverable)}
+                                style={{ fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}
+                              >
+                                Manage Content
+                              </Button>
+                            </td>
+                            <td
+                              className="tableBody Text14Semi primary2 tablePlaceContent"
+                              style={{
+                                paddingTop: "15px",
+                                paddingBottom: "15px",
+                              }}
+                            >
+                              <button
+                                className="btn btn-primary "
+                                onClick={(e) =>
+                                  updatingIndex === null && handleSaveData(index)
+                                }
+                              >
+                                {updatingIndex === index ? (
+                                  <div className="w-100">
+                                    <div class="smallSpinner mx-auto"></div>
+                                  </div>
+                                ) : (
+                                  "Save"
+                                )}
+                              </button>
+                            </td>
+                          </tr>
+                        )}
 
                       <div style={{ marginTop: "15px" }} />
                     </>

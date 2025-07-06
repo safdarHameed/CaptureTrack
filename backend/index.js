@@ -21,6 +21,7 @@ const deliverableRouter = require('./Routes/deliverableRouter');
 const deliverableContentRouter = require('./Routes/deliverableContentRoutes');
 const BackupRouter = require("./Routes/Backup")
 const { applyBackupSchedule } = require('./utils/backupSchedule');
+const { applyDeadlineReminderSchedule } = require('./utils/deadlineReminderSchedule');
 const ClientModel = require('./models/ClientModel');
 require('dotenv').config();
 
@@ -74,6 +75,7 @@ app.use('/eventOptions', EventOptionsRouter);
 app.use('/deliverableOptions', DeliverableOptionsRouter);
 app.use('/Whatsapp', WhatsappRouter);
 // applyBackupSchedule()
+applyDeadlineReminderSchedule()
 
 
 
