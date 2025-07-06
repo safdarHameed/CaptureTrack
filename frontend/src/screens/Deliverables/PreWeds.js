@@ -1,11 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Table } from "reactstrap";
+import { Table, Button } from "reactstrap";
+import "../../assets/css/Profile.css";
 import Heart from "../../assets/Profile/Heart.svg";
 import "../../assets/css/tableRoundHeader.css";
 import "react-toastify/dist/ReactToastify.css";
 import dayjs from "dayjs";
 import { getEditors } from "../../API/userApi";
 import Select from "react-select";
+import Cookies from "js-cookie";
 import ClientHeader from "../../components/ClientHeader";
 import {
   getPreWeds,
@@ -13,15 +15,21 @@ import {
   getAllTheDeadline,
 } from "../../API/Deliverables";
 import { IoIosArrowRoundDown, IoIosArrowRoundUp } from "react-icons/io";
+import { getAllWhatsappText } from "../../API/Whatsapp";
+import { EditorState, convertFromRaw, convertToRaw } from "draft-js";
+import { Editor } from "react-draft-wysiwyg";
 import { useDispatch } from "react-redux";
 import { GrPowerReset } from "react-icons/gr";
 import CalenderImg from "../../assets/Profile/Calender.svg";
+import CalenderMultiListView from "../../components/CalendarFilterListView";
 import { Overlay } from "react-bootstrap";
+import Spinner from "../../components/Spinner";
 import { useLoggedInUser } from "../../config/zStore";
 import RangeCalendarFilter from "../../components/common/RangeCalendarFilter";
-import { groupByClientID } from "./Cinematography";
 import { IoWarning } from "react-icons/io5";
 import { MdPhotoCameraFront } from "react-icons/md";
+import ContentManagementModal from "../../components/ContentManagementModal";
+import { groupByClientID } from "./Cinematography";
 
 const months = [
   "January",
@@ -85,6 +93,8 @@ function PreWedDeliverables(props) {
   );
   const [yearForData, setYearForData] = useState(new Date().getFullYear());
   const [show, setShow] = useState(false);
+  const [contentModalOpen, setContentModalOpen] = useState(false);
+  const [selectedDeliverable, setSelectedDeliverable] = useState(null);
   const toggle = () => {
     setShow(!show);
   };
@@ -92,55 +102,55 @@ function PreWedDeliverables(props) {
   const filterOptions =
     currentUser?.rollSelect === "Manager"
       ? [
-          {
-            title: "Assigned Editor",
-            id: 1,
-            filters: editors && [
-              ...editors?.map((editor, i) => {
-                return { title: editor.firstName, id: i + 2 };
-              }),
-              { title: "Unassigned Editor", id: editors.length + 3 },
-            ],
-          },
-          {
-            title: "Current Status",
-            id: 5,
-            filters: [
-              {
-                title: "Yet to Start",
-                id: 2,
-              },
-              {
-                title: "In Progress",
-                id: 3,
-              },
-              {
-                title: "Completed",
-                id: 4,
-              },
-            ],
-          },
-        ]
+        {
+          title: "Assigned Editor",
+          id: 1,
+          filters: editors && [
+            ...editors?.map((editor, i) => {
+              return { title: editor.firstName, id: i + 2 };
+            }),
+            { title: "Unassigned Editor", id: editors.length + 3 },
+          ],
+        },
+        {
+          title: "Current Status",
+          id: 5,
+          filters: [
+            {
+              title: "Yet to Start",
+              id: 2,
+            },
+            {
+              title: "In Progress",
+              id: 3,
+            },
+            {
+              title: "Completed",
+              id: 4,
+            },
+          ],
+        },
+      ]
       : [
-          {
-            title: "Current Status",
-            id: 5,
-            filters: [
-              {
-                title: "Yet to Start",
-                id: 2,
-              },
-              {
-                title: "In Progress",
-                id: 3,
-              },
-              {
-                title: "Completed",
-                id: 4,
-              },
-            ],
-          },
-        ];
+        {
+          title: "Current Status",
+          id: 5,
+          filters: [
+            {
+              title: "Yet to Start",
+              id: 2,
+            },
+            {
+              title: "In Progress",
+              id: 3,
+            },
+            {
+              title: "Completed",
+              id: 4,
+            },
+          ],
+        },
+      ];
 
   // Define priority for parentTitle
   const priority = {
@@ -211,11 +221,7 @@ function PreWedDeliverables(props) {
       if (currentUser?.rollSelect !== "Client") {
         const res = await getEditors();
         setEditors(
-          res.editors.filter(
-            (user) =>
-              user.subRole.includes("Video Editor") ||
-              user.subRole.includes("Photo Editor")
-          )
+          res.editors
         );
       }
       const deadline = await getAllTheDeadline();
@@ -273,9 +279,9 @@ function PreWedDeliverables(props) {
         if (obj.parentTitle == "Deliverable") {
           conditionDeliverable = conditionDeliverable
             ? conditionDeliverable +
-              " || deliverable.deliverableName === '" +
-              obj.title +
-              "'"
+            " || deliverable.deliverableName === '" +
+            obj.title +
+            "'"
             : "deliverable.deliverableName === '" + obj.title + "'";
         } else if (obj.parentTitle == "Assigned Editor") {
           if (obj.title === "Unassigned Editor") {
@@ -285,9 +291,9 @@ function PreWedDeliverables(props) {
           } else {
             conditionEditor = conditionEditor
               ? conditionEditor +
-                " || deliverable.editor?.firstName === '" +
-                obj.title +
-                "'"
+              " || deliverable.editor?.firstName === '" +
+              obj.title +
+              "'"
               : " deliverable.editor?.firstName === '" + obj.title + "'";
           }
         } else if (obj.parentTitle == "Current Status") {
@@ -421,12 +427,10 @@ function PreWedDeliverables(props) {
     if (prevDeliverable) {
       if (deliverable?.client?._id !== prevDeliverable?.client?._id) {
         if (
-          currentUser?.rollSelect === "Manager" ||
-          currentUser?.rollSelect === "Client"
+          currentUser?.rollSelect === "Manager"
         ) {
           return (
             <tr style={{ backgroundColor: "rgb(102, 109, 255)" }}>
-              <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
               <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
               <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
               <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
@@ -472,6 +476,18 @@ function PreWedDeliverables(props) {
           );
         }
       }
+    }
+  };
+
+  const handleContentManage = (deliverable) => {
+    setSelectedDeliverable(deliverable);
+    setContentModalOpen(true);
+  };
+
+  const toggleContentModal = () => {
+    setContentModalOpen(!contentModalOpen);
+    if (contentModalOpen) {
+      setSelectedDeliverable(null);
     }
   };
 
@@ -526,8 +542,8 @@ function PreWedDeliverables(props) {
                         );
                         setMonthForData(
                           months[currentDate.getMonth()] +
-                            " " +
-                            currentDate.getFullYear()
+                          " " +
+                          currentDate.getFullYear()
                         );
                         setUpdateData(!updateData);
                       }}
@@ -551,7 +567,7 @@ function PreWedDeliverables(props) {
             >
               <thead>
                 {currentUser?.rollSelect === "Editor" ||
-                currentUser?.rollSelect === "Shooter" ? (
+                  currentUser?.rollSelect === "Shooter" ? (
                   <tr className="logsHeader Text16N1">
                     <th className="tableBody">Client</th>
                     <th className="tableBody">Deliverables</th>
@@ -559,6 +575,7 @@ function PreWedDeliverables(props) {
                     <th className="tableBody">Editor Deadline</th>
                     <th className="tableBody">Status</th>
                     <th className="tableBody">Delivery URL</th>
+                    <th className="tableBody">Content Management</th>
                     <th className="tableBody">Save</th>
                   </tr>
                 ) : currentUser?.rollSelect === "Manager" ? (
@@ -587,11 +604,13 @@ function PreWedDeliverables(props) {
                     <th className="tableBody">Client Deadline</th>
                     <th className="tableBody">Editor Deadline</th>
                     <th className="tableBody">First Delivery Date</th>
-                    <th className="tableBody">Final Delivery Date</th>
+                    <th className="tableBody">Completion Date</th>
                     <th className="tableBody">Status</th>
-                    <th className="tableBody">Delivered Url</th>
+
+
                     <th className="tableBody">Client Revisions</th>
                     <th className="tableBody">Client Ratings</th>
+                    <th className="tableBody">Content Management</th>
                     <th className="tableBody">Save</th>
                   </tr>
                 ) : currentUser?.rollSelect === "Client" ? (
@@ -621,9 +640,10 @@ function PreWedDeliverables(props) {
 
                     <th className="tableBody">Status</th>
 
-                    <th className="tableBody">Delivered Url</th>
+
                     <th className="tableBody">Booking Revisions</th>
                     <th className="tableBody">Booking Ratings</th>
+                    <th className="tableBody">Content Management</th>
                     <th className="tableBody">Save</th>
                   </tr>
                 ) : null}
@@ -643,7 +663,7 @@ function PreWedDeliverables(props) {
                         index >= 0 ? deliverablesForShow[index - 1] : null
                       )}
                       {index === 0 && <div style={{ marginTop: "15px" }} />}
-                      {(currentUser?.rollSelect === "Manager" ) && (
+                      {(currentUser?.rollSelect === "Manager") && (
                         <tr
                           key={index}
                           style={{
@@ -691,9 +711,9 @@ function PreWedDeliverables(props) {
                               value={
                                 deliverable?.editor
                                   ? {
-                                      value: deliverable?.editor.firstName,
-                                      label: deliverable?.editor?.firstName,
-                                    }
+                                    value: deliverable?.editor.firstName,
+                                    label: deliverable?.editor?.firstName,
+                                  }
                                   : null
                               }
                               name="editor"
@@ -735,9 +755,9 @@ function PreWedDeliverables(props) {
                               dayjs(
                                 new Date(deliverable?.date).setDate(
                                   new Date(deliverable?.date).getDate() +
-                                    getrelevantDeadline(
-                                      deliverable?.deliverableName
-                                    )
+                                  getrelevantDeadline(
+                                    deliverable?.deliverableName
+                                  )
                                 )
                               ).isBefore(dayjs().startOf("day")) &&
                               (deliverable.status === "Yet to Start" ||
@@ -747,9 +767,9 @@ function PreWedDeliverables(props) {
                             {dayjs(
                               new Date(deliverable?.date).setDate(
                                 new Date(deliverable?.date).getDate() +
-                                  getrelevantDeadline(
-                                    deliverable.deliverableName
-                                  )
+                                getrelevantDeadline(
+                                  deliverable.deliverableName
+                                )
                               )
                             ).format("DD-MMM-YYYY")}
                           </td>
@@ -783,15 +803,15 @@ function PreWedDeliverables(props) {
                               value={
                                 deliverable?.companyDeadline
                                   ? dayjs(deliverable?.companyDeadline).format(
-                                      "YYYY-MM-DD"
-                                    )
+                                    "YYYY-MM-DD"
+                                  )
                                   : ""
                               }
                               min={
                                 deliverable?.date
                                   ? dayjs(deliverable?.date).format(
-                                      "YYYY-MM-DD"
-                                    )
+                                    "YYYY-MM-DD"
+                                  )
                                   : ""
                               }
                             />
@@ -818,15 +838,15 @@ function PreWedDeliverables(props) {
                               value={
                                 deliverable?.firstDeliveryDate
                                   ? dayjs(
-                                      deliverable?.firstDeliveryDate
-                                    ).format("YYYY-MM-DD")
+                                    deliverable?.firstDeliveryDate
+                                  ).format("YYYY-MM-DD")
                                   : ""
                               }
                               min={
                                 deliverable?.date
                                   ? dayjs(deliverable?.date).format(
-                                      "YYYY-MM-DD"
-                                    )
+                                    "YYYY-MM-DD"
+                                  )
                                   : ""
                               }
                             />
@@ -853,15 +873,15 @@ function PreWedDeliverables(props) {
                               value={
                                 deliverable?.finalDeliveryDate
                                   ? dayjs(
-                                      deliverable?.finalDeliveryDate
-                                    ).format("YYYY-MM-DD")
+                                    deliverable?.finalDeliveryDate
+                                  ).format("YYYY-MM-DD")
                                   : ""
                               }
                               min={
                                 deliverable?.date
                                   ? dayjs(deliverable?.date).format(
-                                      "YYYY-MM-DD"
-                                    )
+                                    "YYYY-MM-DD"
+                                  )
                                   : ""
                               }
                             />
@@ -877,9 +897,9 @@ function PreWedDeliverables(props) {
                               value={
                                 deliverable?.status
                                   ? {
-                                      value: deliverable?.status,
-                                      label: deliverable?.status,
-                                    }
+                                    value: deliverable?.status,
+                                    label: deliverable?.status,
+                                  }
                                   : null
                               }
                               name="Status"
@@ -906,23 +926,7 @@ function PreWedDeliverables(props) {
                             />
                           </td>
 
-                          <td
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                            }}
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                          >
-                            {deliverable.link ? (
-                              <>
-                                <a href={deliverable.link} target="_blank">
-                                  View
-                                </a>
-                              </>
-                            ) : (
-                              <>Not Given</>
-                            )}
-                          </td>
+
 
                           <td
                             style={{
@@ -931,7 +935,10 @@ function PreWedDeliverables(props) {
                             }}
                             className="tableBody tablePlaceContent"
                           >
-                            {" "}
+                            {deliverable?.clientRevision
+                              ? deliverable?.clientRevision
+                              : "0"}
+                            {/* {" "}
                             <Select
                               value={
                                 deliverable?.clientRevision
@@ -960,7 +967,7 @@ function PreWedDeliverables(props) {
                                 { value: 6, label: 6 },
                               ]}
                               required
-                            />
+                            /> */}
                           </td>
                           <td
                             style={{
@@ -974,9 +981,9 @@ function PreWedDeliverables(props) {
                               value={
                                 deliverable?.clientRating
                                   ? {
-                                      value: deliverable?.clientRating,
-                                      label: deliverable?.clientRating,
-                                    }
+                                    value: deliverable?.clientRating,
+                                    label: deliverable?.clientRating,
+                                  }
                                   : null
                               }
                               name="clientRating"
@@ -1006,6 +1013,22 @@ function PreWedDeliverables(props) {
                               paddingBottom: "15px",
                             }}
                           >
+                            <Button
+                              color="primary"
+                              size="sm"
+                              onClick={() => handleContentManage(deliverable)}
+                              style={{ fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}
+                            >
+                              Manage Content
+                            </Button>
+                          </td>
+                          <td
+                            className="tableBody Text14Semi primary2 tablePlaceContent"
+                            style={{
+                              paddingTop: "15px",
+                              paddingBottom: "15px",
+                            }}
+                          >
                             <button
                               className="btn btn-primary "
                               onClick={(e) =>
@@ -1014,7 +1037,7 @@ function PreWedDeliverables(props) {
                             >
                               {updatingIndex === index ? (
                                 <div className="w-100">
-                                  <div className="smallSpinner mx-auto"></div>
+                                  <div class="smallSpinner mx-auto"></div>
                                 </div>
                               ) : (
                                 "Save"
@@ -1023,7 +1046,7 @@ function PreWedDeliverables(props) {
                           </td>
                         </tr>
                       )}
-                       {currentUser?.rollSelect === "Client" && (
+                      {currentUser?.rollSelect === "Client" && (
                         <tr
                           style={{
                             background: "#EFF0F5",
@@ -1073,8 +1096,8 @@ function PreWedDeliverables(props) {
                           >
                             {deliverable?.editor
                               ? deliverable?.editor?.firstName +
-                                " " +
-                                deliverable?.editor?.firstName
+                              " " +
+                              deliverable?.editor?.firstName
                               : "Not Assigned"}
                             {/* <Select
                                                     value={
@@ -1124,9 +1147,9 @@ function PreWedDeliverables(props) {
                               dayjs(
                                 new Date(deliverable?.date).setDate(
                                   new Date(deliverable?.date).getDate() +
-                                    getrelevantDeadline(
-                                      deliverable?.deliverableName
-                                    )
+                                  getrelevantDeadline(
+                                    deliverable?.deliverableName
+                                  )
                                 )
                               ).isBefore(dayjs().startOf("day")) &&
                               (deliverable.status === "Yet to Start" ||
@@ -1136,9 +1159,9 @@ function PreWedDeliverables(props) {
                             {dayjs(
                               new Date(deliverable?.date).setDate(
                                 new Date(deliverable?.date).getDate() +
-                                  getrelevantDeadline(
-                                    deliverable?.deliverableName
-                                  )
+                                getrelevantDeadline(
+                                  deliverable?.deliverableName
+                                )
                               )
                             ).format("DD-MMM-YYYY")}
                           </td>
@@ -1153,23 +1176,6 @@ function PreWedDeliverables(props) {
                             {deliverable?.status}
                           </td>
 
-                          <td
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                            }}
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                          >
-                            {deliverable.link ? (
-                              <>
-                                <a href={deliverable.link} target="_blank">
-                                  View
-                                </a>
-                              </>
-                            ) : (
-                              <>Not Given</>
-                            )}
-                          </td>
                           <td
                             style={{
                               paddingTop: "15px",
@@ -1193,9 +1199,9 @@ function PreWedDeliverables(props) {
                               value={
                                 deliverable?.clientRating
                                   ? {
-                                      value: deliverable?.clientRating,
-                                      label: deliverable?.clientRating,
-                                    }
+                                    value: deliverable?.clientRating,
+                                    label: deliverable?.clientRating,
+                                  }
                                   : null
                               }
                               name="clientRating"
@@ -1225,6 +1231,22 @@ function PreWedDeliverables(props) {
                               paddingBottom: "15px",
                             }}
                           >
+                            <Button
+                              color="primary"
+                              size="sm"
+                              onClick={() => handleContentManage(deliverable)}
+                              style={{ fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}
+                            >
+                              Manage Content
+                            </Button>
+                          </td>
+                          <td
+                            className="tableBody Text14Semi primary2 tablePlaceContent"
+                            style={{
+                              paddingTop: "15px",
+                              paddingBottom: "15px",
+                            }}
+                          >
                             <button
                               className="btn btn-primary "
                               onClick={(e) =>
@@ -1244,129 +1266,123 @@ function PreWedDeliverables(props) {
                       )}
                       {(currentUser?.rollSelect === "Editor" ||
                         currentUser?.rollSelect === "Shooter") && (
-                        <tr
-                          style={{
-                            background: "#EFF0F5",
-                            borderRadius: "8px",
-                          }}
-                        >
-                          <td
+                          <tr
                             style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                            }}
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                          >
-                            {deliverable?.client?.brideName}
-                            <br />
-                            <img alt="" src={Heart} />
-                            <br />
-                            {deliverable?.client?.groomName}
-                            {checkForSameDayEdit(deliverable) && (
-                              <>
-                                <br />
-                                <MdPhotoCameraFront className="fs-4" />
-                                {/* <span className="text-primary fw-bold">Same Day Edit</span> */}
-                              </>
-                            )}
-                          </td>
-                          <td
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
+                              background: "#EFF0F5",
+                              borderRadius: "8px",
                             }}
                           >
-                            <div>
-                              {deliverable?.deliverableName} :{" "}
-                              {deliverable?.quantity}
-                            </div>
-                          </td>
-                          <td
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                            }}
-                          >
-                            {deliverable?.editor?.firstName}
-                          </td>
-                          <td
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                              width: "20%",
-                            }}
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                          >
-                            {deliverable?.companyDeadline &&
-                              dayjs(deliverable?.companyDeadline).isBefore(
-                                dayjs().startOf("day")
-                              ) &&
-                              (deliverable.status === "Yet to Start" ||
-                                deliverable.status === "In Progress") && (
-                                <IoWarning className="text-danger fs-5 me-2" />
-                              )}
-                            {dayjs(deliverable?.companyDeadline).format(
-                              "YYYY-MMM-DD"
-                            )}
-                          </td>
-                          <td
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                            }}
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                          >
-                            {deliverable?.status}
-                          </td>
-                          <td
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                            }}
-                          >
-                            <input
-                              type="text"
-                              name="link"
-                              className="p-1"
-                              style={{ width: "230px" }}
-                              onChange={(e) => {
-                                const updatedDeliverables = [
-                                  ...deliverablesForShow,
-                                ];
-                                updatedDeliverables[index].link =
-                                  e.target.value;
-                                setDeliverablesForShow(updatedDeliverables);
+                            <td
+                              style={{
+                                paddingTop: "15px",
+                                paddingBottom: "15px",
                               }}
-                              value={deliverable?.link || ""}
-                            />
-                          </td>
-                          <td
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                            }}
-                          >
-                            <button
-                              className="btn btn-primary "
-                              onClick={(e) =>
-                                updatingIndex === null && handleSaveData(index)
-                              }
+                              className="tableBody Text14Semi primary2 tablePlaceContent"
                             >
-                              {updatingIndex === index ? (
-                                <div className="w-100">
-                                  <div class="smallSpinner mx-auto"></div>
-                                </div>
-                              ) : (
-                                "Save"
+                              {deliverable?.client?.brideName}
+                              <br />
+                              <img alt="" src={Heart} />
+                              <br />
+                              {deliverable?.client?.groomName}
+                              {checkForSameDayEdit(deliverable) && (
+                                <>
+                                  <br />
+                                  <MdPhotoCameraFront className="fs-4" />
+                                  {/* <span className="text-primary fw-bold">Same Day Edit</span> */}
+                                </>
                               )}
-                            </button>
-                          </td>
-                        </tr>
-                      )}
+                            </td>
+                            <td
+                              className="tableBody Text14Semi primary2 tablePlaceContent"
+                              style={{
+                                paddingTop: "15px",
+                                paddingBottom: "15px",
+                              }}
+                            >
+                              <div>
+                                {deliverable?.deliverableName} :{" "}
+                                {deliverable?.quantity}
+                              </div>
+                            </td>
+                            <td
+                              className="tableBody Text14Semi primary2 tablePlaceContent"
+                              style={{
+                                paddingTop: "15px",
+                                paddingBottom: "15px",
+                              }}
+                            >
+                              {deliverable?.editor?.firstName}
+                            </td>
+                            <td
+                              style={{
+                                paddingTop: "15px",
+                                paddingBottom: "15px",
+                                width: "20%",
+                              }}
+                              className="tableBody Text14Semi primary2 tablePlaceContent"
+                            >
+                              {deliverable?.companyDeadline &&
+                                dayjs(deliverable?.companyDeadline).isBefore(
+                                  dayjs().startOf("day")
+                                ) &&
+                                (deliverable.status === "Yet to Start" ||
+                                  deliverable.status === "In Progress") && (
+                                  <IoWarning className="text-danger fs-5 me-2" />
+                                )}
+                              {deliverable.companyDeadline ? dayjs(deliverable?.companyDeadline).format(
+                                "YYYY-MMM-DD"
+                              ) : 'Not Set'}
+                            </td>
+                            <td
+                              style={{
+                                paddingTop: "15px",
+                                paddingBottom: "15px",
+                              }}
+                              className="tableBody Text14Semi primary2 tablePlaceContent"
+                            >
+                              {deliverable?.status}
+                            </td>
+                            
+                            <td
+                              className="tableBody Text14Semi primary2 tablePlaceContent"
+                              style={{
+                                paddingTop: "15px",
+                                paddingBottom: "15px",
+                              }}
+                            >
+                              <Button
+                                color="primary"
+                                size="sm"
+                                onClick={() => handleContentManage(deliverable)}
+                                style={{ fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}
+                              >
+                                Manage Content
+                              </Button>
+                            </td>
+                            <td
+                              className="tableBody Text14Semi primary2 tablePlaceContent"
+                              style={{
+                                paddingTop: "15px",
+                                paddingBottom: "15px",
+                              }}
+                            >
+                              <button
+                                className="btn btn-primary "
+                                onClick={(e) =>
+                                  updatingIndex === null && handleSaveData(index)
+                                }
+                              >
+                                {updatingIndex === index ? (
+                                  <div className="w-100">
+                                    <div class="smallSpinner mx-auto"></div>
+                                  </div>
+                                ) : (
+                                  "Save"
+                                )}
+                              </button>
+                            </td>
+                          </tr>
+                        )}
 
                       <div style={{ marginTop: "15px" }} />
                     </>
@@ -1403,6 +1419,14 @@ function PreWedDeliverables(props) {
         >
           <div className="spinner"></div>
         </div>
+      )}
+      {contentModalOpen && (
+        <ContentManagementModal
+          isOpen={contentModalOpen}
+          toggle={toggleContentModal}
+          deliverableId={selectedDeliverable?._id}
+          deliverableName={selectedDeliverable?.deliverableName}
+        />
       )}
     </>
   );

@@ -6,6 +6,16 @@ const deliverableModel = require("../models/DeliverableModel");
 const userModel = require("../models/userSchema");
 const { syncEventWithGoogleCalendar } = require("../utils/googleCalendarFns");
 const { default: mongoose } = require("mongoose");
+const nodemailer = require("nodemailer");
+
+
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: "capturetrack.mail@gmail.com",
+    pass: "yyjm fjye aslu rjcj",
+  },
+});
 
 const calendarRequestMaker = async (user, event) => {
   try {
@@ -78,60 +88,203 @@ const AddEvent = async (req, res) => {
   }
 };
 
+// const AssignTeam = async (req, res) => {
+//   try {
+//     const event = await EventModel.findById(req.body.data._id);
+  
+
+//     const photographersIds = req.body.data.choosenPhotographers?.map((user) => {
+//       calendarRequestMaker(user, event);
+//       return user._id;
+//     });
+//     const cinematographersIds = req.body.data.choosenCinematographers?.map(
+//       (user) => {
+//         calendarRequestMaker(user, event);
+//         return user._id;
+//       }
+//     );
+//     const droneFlyersIds = req.body.data.droneFlyers?.map((user) => {
+//       calendarRequestMaker(user, event);
+//       return user._id;
+//     });
+//     const sameDayPhotoMakersIds = req.body.data.sameDayPhotoMakers?.map(
+//       (user) => {
+//         calendarRequestMaker(user, event);
+//         return user._id;
+//       }
+//     );
+//     const sameDayVideoMakersIds = req.body.data.sameDayVideoMakers?.map(
+//       (user) => {
+//         calendarRequestMaker(user, event);
+//         return user._id;
+//       }
+//     );
+//     const assistantsIds = req.body.data.assistants?.map((user) => {
+//       calendarRequestMaker(user, event);
+//       return user._id;
+//     });
+//     const managerIds = req.body.data.manager?.map((user) => {
+//       calendarRequestMaker(user, event);
+//       return user._id;
+//     });
+//     const directorIds = req.body.data.shootDirectors?.map((user) => {
+//       calendarRequestMaker(user, event);
+//       return user._id;
+//     });
+
+//     console.log('assigning team');
+    
+
+//     event.choosenCinematographers = cinematographersIds;
+//     event.choosenPhotographers = photographersIds;
+//     event.droneFlyers = droneFlyersIds;
+//     event.sameDayPhotoMakers = sameDayPhotoMakersIds;
+//     event.sameDayVideoMakers = sameDayVideoMakersIds;
+//     event.assistants = assistantsIds;
+//     event.manager = managerIds;
+//     event.shootDirectors = directorIds;
+
+//     if (
+//       event.shootDirectors.length &&
+//       event.choosenPhotographers.length &&
+//       event.choosenCinematographers.length &&
+//       event.droneFlyers.length &&
+//       event.manager.length &&
+//       event.assistants.length &&
+//       event.sameDayPhotoMakers.length &&
+//       event.sameDayVideoMakers.length
+//     ) {
+//       event.allDataCompleted = true;
+//     }
+
+//     await event.save();
+//     res.status(200).json("Event Assigned SucccessFully");
+//   } catch (error) {
+//     console.log(error, "error");
+//   }
+// };
+
+
 const AssignTeam = async (req, res) => {
   try {
     const event = await EventModel.findById(req.body.data._id);
-    console.log(req.body.data.choosenCinematographers);
+    
+    // Store existing IDs as strings for comparison
+    const existing = {
+      photographers: event.choosenPhotographers?.map(id => id.toString()) || [],
+      cinematographers: event.choosenCinematographers?.map(id => id.toString()) || [],
+      droneFlyers: event.droneFlyers?.map(id => id.toString()) || [],
+      sameDayPhotoMakers: event.sameDayPhotoMakers?.map(id => id.toString()) || [],
+      sameDayVideoMakers: event.sameDayVideoMakers?.map(id => id.toString()) || [],
+      assistants: event.assistants?.map(id => id.toString()) || [],
+      managers: event.manager?.map(id => id.toString()) || [],
+      directors: event.shootDirectors?.map(id => id.toString()) || []
+    };
 
-    const photographersIds = req.body.data.choosenPhotographers?.map((user) => {
-      calendarRequestMaker(user, event);
-      return user._id;
-    });
-    const cinematographersIds = req.body.data.choosenCinematographers?.map(
-      (user) => {
+    // Process new IDs and trigger calendar requests
+    const newIds = {
+      photographers: req.body.data.choosenPhotographers?.map((user) => {
         calendarRequestMaker(user, event);
         return user._id;
-      }
-    );
-    const droneFlyersIds = req.body.data.droneFlyers?.map((user) => {
-      calendarRequestMaker(user, event);
-      return user._id;
-    });
-    const sameDayPhotoMakersIds = req.body.data.sameDayPhotoMakers?.map(
-      (user) => {
+      }) || [],
+      cinematographers: req.body.data.choosenCinematographers?.map((user) => {
         calendarRequestMaker(user, event);
         return user._id;
-      }
-    );
-    const sameDayVideoMakersIds = req.body.data.sameDayVideoMakers?.map(
-      (user) => {
+      }) || [],
+      droneFlyers: req.body.data.droneFlyers?.map((user) => {
         calendarRequestMaker(user, event);
         return user._id;
+      }) || [],
+      sameDayPhotoMakers: req.body.data.sameDayPhotoMakers?.map((user) => {
+        calendarRequestMaker(user, event);
+        return user._id;
+      }) || [],
+      sameDayVideoMakers: req.body.data.sameDayVideoMakers?.map((user) => {
+        calendarRequestMaker(user, event);
+        return user._id;
+      }) || [],
+      assistants: req.body.data.assistants?.map((user) => {
+        calendarRequestMaker(user, event);
+        return user._id;
+      }) || [],
+      managers: req.body.data.manager?.map((user) => {
+        calendarRequestMaker(user, event);
+        return user._id;
+      }) || [],
+      directors: req.body.data.shootDirectors?.map((user) => {
+        calendarRequestMaker(user, event);
+        return user._id;
+      }) || []
+    };
+
+    // Function to send email
+    const sendEmail = async (user, role, action, event) => {
+      const mailOptions = {
+        to: user.email,
+        subject: `${action === 'assigned' ? 'Assigned' : 'Unassigned'} from Event`,
+        html: `
+          <p>Hello ${user.firstName},</p>
+          <p>You have been ${action} as ${role} for the event "${event.eventType}" scheduled on ${new Date(event.eventDate).toLocaleDateString()} at ${event.location}.</p>
+          ${action === 'assigned' ? 
+            '<p>Please prepare for your role and check your calendar for further details.</p>' : 
+            '<p>You are no longer required for this event. Thank you for your understanding.</p>'
+          }
+          <p>Best regards,</p>
+          <p>Capture Track Team</p>
+        `
+      };
+
+      try {
+        await transporter.sendMail(mailOptions);
+        console.log(`Email sent to ${user.email} for ${action} as ${role}`);
+      } catch (error) {
+        console.log(`Error sending email to ${user.email}:`, error);
       }
-    );
-    const assistantsIds = req.body.data.assistants?.map((user) => {
-      calendarRequestMaker(user, event);
-      return user._id;
-    });
-    const managerIds = req.body.data.manager?.map((user) => {
-      calendarRequestMaker(user, event);
-      return user._id;
-    });
-    const directorIds = req.body.data.shootDirectors?.map((user) => {
-      calendarRequestMaker(user, event);
-      return user._id;
-    });
+    };
 
-    event.choosenCinematographers = cinematographersIds;
-    event.choosenPhotographers = photographersIds;
-    event.droneFlyers = droneFlyersIds;
-    event.sameDayPhotoMakers = sameDayPhotoMakersIds;
-    event.sameDayVideoMakers = sameDayVideoMakersIds;
-    event.assistants = assistantsIds;
-    event.manager = managerIds;
-    event.shootDirectors = directorIds;
+    // Compare and send emails for each role
+    const roles = [
+      { name: 'Photographer', key: 'photographers', newIds: newIds.photographers, existingIds: existing.photographers },
+      { name: 'Cinematographer', key: 'cinematographers', newIds: newIds.cinematographers, existingIds: existing.cinematographers },
+      { name: 'Drone Flyer', key: 'droneFlyers', newIds: newIds.droneFlyers, existingIds: existing.droneFlyers },
+      { name: 'Same Day Photo Maker', key: 'sameDayPhotoMakers', newIds: newIds.sameDayPhotoMakers, existingIds: existing.sameDayPhotoMakers },
+      { name: 'Same Day Video Maker', key: 'sameDayVideoMakers', newIds: newIds.sameDayVideoMakers, existingIds: existing.sameDayVideoMakers },
+      { name: 'Assistant', key: 'assistants', newIds: newIds.assistants, existingIds: existing.assistants },
+      { name: 'Manager', key: 'managers', newIds: newIds.managers, existingIds: existing.managers },
+      { name: 'Director', key: 'directors', newIds: newIds.directors, existingIds: existing.directors }
+    ];
 
-    if (
+    for (const role of roles) {
+      // Find added users
+      const added = role.newIds.filter(id => !role.existingIds.includes(id));
+      // Find removed users
+      const removed = role.existingIds.filter(id => !role.newIds.includes(id));
+
+      // Send emails to added users
+      for (const userId of added) {
+        const user = await userModel.findById(userId);
+        if (user) await sendEmail(user, role.name, 'assigned', event);
+      }
+
+      // Send emails to removed users
+      for (const userId of removed) {
+        const user = await userModel.findById(userId);
+        if (user) await sendEmail(user, role.name, 'unassigned', event);
+      }
+    }
+
+    // Update event with new IDs (convert to ObjectId for MongoDB)
+    event.choosenPhotographers = newIds.photographers.map(id => new mongoose.Types.ObjectId(id));
+    event.choosenCinematographers = newIds.cinematographers.map(id => new mongoose.Types.ObjectId(id));
+    event.droneFlyers = newIds.droneFlyers.map(id => new mongoose.Types.ObjectId(id));
+    event.sameDayPhotoMakers = newIds.sameDayPhotoMakers.map(id => new mongoose.Types.ObjectId(id));
+    event.sameDayVideoMakers = newIds.sameDayVideoMakers.map(id => new mongoose.Types.ObjectId(id));
+    event.assistants = newIds.assistants.map(id => new mongoose.Types.ObjectId(id));
+    event.manager = newIds.managers.map(id => new mongoose.Types.ObjectId(id));
+    event.shootDirectors = newIds.directors.map(id => new mongoose.Types.ObjectId(id));
+
+    // Check if all roles are filled
+    event.allDataCompleted = (
       event.shootDirectors.length &&
       event.choosenPhotographers.length &&
       event.choosenCinematographers.length &&
@@ -140,14 +293,13 @@ const AssignTeam = async (req, res) => {
       event.assistants.length &&
       event.sameDayPhotoMakers.length &&
       event.sameDayVideoMakers.length
-    ) {
-      event.allDataCompleted = true;
-    }
+    );
 
     await event.save();
-    res.status(200).json("Event Added SucccessFully");
+    res.status(200).json("Event Assigned Successfully");
   } catch (error) {
-    console.log(error, "error");
+    console.log("Error in AssignTeam:", error);
+    res.status(500).json({ message: "Error assigning event" });
   }
 };
 

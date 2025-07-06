@@ -186,6 +186,31 @@ const updateDeliverable = async (req, res) => {
   }
 };
 
+const incrementDeliverableRevision = async (req, res) => {
+  try {
+    const { deliverableId } = req.body;
+    
+    const deliverable = await DeliverableModel.findById(deliverableId);
+    if (!deliverable) {
+      return res.status(404).json({ error: "Deliverable not found" });
+    }
+
+    // Increment the clientRevision field
+    const currentRevision = deliverable.clientRevision || 0;
+    deliverable.clientRevision = currentRevision + 1;
+    
+    await deliverable.save();
+    
+    res.status(200).json({ 
+      message: "Revision incremented successfully",
+      newRevision: deliverable.clientRevision 
+    });
+  } catch (error) {
+    console.log('Error incrementing deliverable revision:', error);
+    res.status(500).json({ error: "Failed to increment revision" });
+  }
+};
+
 const addDateinDeliverales = async () => {
   const allDeliverables = await deliverableModel.find().populate([
     {
@@ -413,6 +438,7 @@ module.exports = {
   getPhotos,
   getPreWeds,
   updateDeliverable,
+  incrementDeliverableRevision,
   addDateinDeliverales,
   getAllEditors,
   getEditorsWithDeliverables

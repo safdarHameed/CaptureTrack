@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Table } from "reactstrap";
+import { Table, Button } from "reactstrap";
 import "../../assets/css/Profile.css";
 import Heart from "../../assets/Profile/Heart.svg";
 import "../../assets/css/tableRoundHeader.css";
@@ -28,6 +28,7 @@ import { useLoggedInUser } from "../../config/zStore";
 import RangeCalendarFilter from "../../components/common/RangeCalendarFilter";
 import { IoWarning } from "react-icons/io5";
 import { MdPhotoCameraFront } from "react-icons/md";
+import ContentManagementModal from "../../components/ContentManagementModal";
 
 const months = [
   "January",
@@ -92,6 +93,8 @@ function Cinematography(props) {
     new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0)
   );
   const dispatch = useDispatch();
+  const [contentModalOpen, setContentModalOpen] = useState(false);
+  const [selectedDeliverable, setSelectedDeliverable] = useState(null);
   const extractText = () => {
     const contentState =
       editorState.cinematographyTextGetImmutable.getCurrentContent();
@@ -139,6 +142,21 @@ function Cinematography(props) {
               <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
               <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
               <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
+              <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
+              <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
+              <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
+              <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
+              <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
+              <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
+              <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
+              <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
+              <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
+              <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
+            </tr>
+          );
+        } else if(currentUser?.rollSelect === "Client") {
+          return (
+            <tr style={{ backgroundColor: "rgb(102, 109, 255)" }}>
               <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
               <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
               <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
@@ -282,7 +300,7 @@ function Cinematography(props) {
       if (currentUser?.rollSelect !== "Client") {
         const res = await getEditors();
         setEditors(
-          res.editors.filter((user) => user.subRole.includes("Video Editor"))
+          res.editors
         );
       }
       const deadline = await getAllTheDeadline();
@@ -572,6 +590,18 @@ function Cinematography(props) {
     return 45;
   };
 
+  const handleContentManage = (deliverable) => {
+    setSelectedDeliverable(deliverable);
+    setContentModalOpen(true);
+  };
+
+  const toggleContentModal = () => {
+    setContentModalOpen(!contentModalOpen);
+    if (contentModalOpen) {
+      setSelectedDeliverable(null);
+    }
+  };
+
   return (
     <>
       <ClientHeader
@@ -655,7 +685,8 @@ function Cinematography(props) {
                     <th className="tableBody">Editor</th>
                     <th className="tableBody">Editor Deadline</th>
                     <th className="tableBody">Status</th>
-                    <th className="tableBody">Delivery URL</th>
+                   
+                    <th className="tableBody">Content Management</th>
                     <th className="tableBody">Save</th>
                   </tr>
                 ) : currentUser?.rollSelect === "Manager"  ? (
@@ -684,12 +715,13 @@ function Cinematography(props) {
                     <th className="tableBody">Client Deadline</th>
                     <th className="tableBody">Editor Deadline</th>
                     <th className="tableBody">First Delivery Date</th>
-                    <th className="tableBody">Final Delivery Date</th>
+                    <th className="tableBody">Completion Date</th>
                     <th className="tableBody">Status</th>
-                    <th className="tableBody">Action</th>
-                    <th className="tableBody">Delivered Url</th>
+                   
+                   
                     <th className="tableBody">Client Revisions</th>
                     <th className="tableBody">Client Ratings</th>
+                    <th className="tableBody">Content Management</th>
                     <th className="tableBody">Save</th>
                   </tr>
                 ) : currentUser?.rollSelect === "Client"  ? (
@@ -719,9 +751,10 @@ function Cinematography(props) {
                    
                     <th className="tableBody">Status</th>
                    
-                    <th className="tableBody">Delivered Url</th>
+                    
                     <th className="tableBody">Booking Revisions</th>
                     <th className="tableBody">Booking Ratings</th>
+                    <th className="tableBody">Content Management</th>
                     <th className="tableBody">Save</th>
                   </tr>
                 ) : null}
@@ -1008,38 +1041,8 @@ function Cinematography(props) {
                               required
                             />
                           </td>
-                          <td
-                            onClick={() =>
-                              openWhatsAppChat(
-                                deliverable.client.phoneNumber,
-                                extractText()
-                              )
-                            }
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                            }}
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                          >
-                            Send Reminder
-                          </td>
-                          <td
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                            }}
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                          >
-                            {deliverable.link ? (
-                              <>
-                                <a href={deliverable.link} target="_blank">
-                                  View
-                                </a>
-                              </>
-                            ) : (
-                              <>Not Given</>
-                            )}
-                          </td>
+                          
+                         
                           <td
                             style={{
                               paddingTop: "15px",
@@ -1047,7 +1050,10 @@ function Cinematography(props) {
                             }}
                             className="tableBody tablePlaceContent"
                           >
-                            {" "}
+                            {deliverable?.clientRevision
+                              ? deliverable?.clientRevision
+                              : "0"}
+                            {/* {" "}
                             <Select
                               value={
                                 deliverable?.clientRevision
@@ -1076,7 +1082,7 @@ function Cinematography(props) {
                                 { value: 6, label: 6 },
                               ]}
                               required
-                            />
+                            /> */}
                           </td>
                           <td
                             style={{
@@ -1114,6 +1120,22 @@ function Cinematography(props) {
                               ]}
                               required
                             />
+                          </td>
+                          <td
+                            className="tableBody Text14Semi primary2 tablePlaceContent"
+                            style={{
+                              paddingTop: "15px",
+                              paddingBottom: "15px",
+                            }}
+                          >
+                            <Button
+                              color="primary"
+                              size="sm"
+                              onClick={() => handleContentManage(deliverable)}
+                              style={{ fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}
+                            >
+                              Manage Content
+                            </Button>
                           </td>
                           <td
                             className="tableBody Text14Semi primary2 tablePlaceContent"
@@ -1271,23 +1293,7 @@ function Cinematography(props) {
                             
                           </td>
                           
-                          <td
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                            }}
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                          >
-                            {deliverable.link ? (
-                              <>
-                                <a href={deliverable.link} target="_blank">
-                                  View
-                                </a>
-                              </>
-                            ) : (
-                              <>Not Given</>
-                            )}
-                          </td>
+                          
                           <td
                             style={{
                               paddingTop: "15px",
@@ -1334,6 +1340,22 @@ function Cinematography(props) {
                               ]}
                               required
                             />
+                          </td>
+                          <td
+                            className="tableBody Text14Semi primary2 tablePlaceContent"
+                            style={{
+                              paddingTop: "15px",
+                              paddingBottom: "15px",
+                            }}
+                          >
+                            <Button
+                              color="primary"
+                              size="sm"
+                              onClick={() => handleContentManage(deliverable)}
+                              style={{ fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}
+                            >
+                              Manage Content
+                            </Button>
                           </td>
                           <td
                             className="tableBody Text14Semi primary2 tablePlaceContent"
@@ -1423,9 +1445,9 @@ function Cinematography(props) {
                                 deliverable.status === "In Progress") && (
                                 <IoWarning className="text-danger fs-5 me-2" />
                               )}
-                            {dayjs(deliverable?.companyDeadline).format(
+                            {deliverable?.companyDeadline ? dayjs(deliverable?.companyDeadline).format(
                               "DD-MMM-YYYY"
-                            )}
+                            ) : 'Not Set'}
                           </td>
                           <td
                             style={{
@@ -1436,6 +1458,7 @@ function Cinematography(props) {
                           >
                             {deliverable?.status}
                           </td>
+                          
                           <td
                             className="tableBody Text14Semi primary2 tablePlaceContent"
                             style={{
@@ -1443,21 +1466,14 @@ function Cinematography(props) {
                               paddingBottom: "15px",
                             }}
                           >
-                            <input
-                              type="text"
-                              name="link"
-                              className="p-1"
-                              style={{ width: "230px" }}
-                              onChange={(e) => {
-                                const updatedDeliverables = [
-                                  ...deliverablesForShow,
-                                ];
-                                updatedDeliverables[index].link =
-                                  e.target.value;
-                                setDeliverablesForShow(updatedDeliverables);
-                              }}
-                              value={deliverable?.link || ""}
-                            />
+                            <Button
+                              color="primary"
+                              size="sm"
+                              onClick={() => handleContentManage(deliverable)}
+                              style={{ fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}
+                            >
+                              Manage Content
+                            </Button>
                           </td>
                           <td
                             className="tableBody Text14Semi primary2 tablePlaceContent"
@@ -1520,6 +1536,14 @@ function Cinematography(props) {
         >
           <div class="spinner"></div>
         </div>
+      )}
+      {contentModalOpen && (
+        <ContentManagementModal
+          isOpen={contentModalOpen}
+          toggle={toggleContentModal}
+          deliverableId={selectedDeliverable?._id}
+          deliverableName={selectedDeliverable?.deliverableName}
+        />
       )}
     </>
   );

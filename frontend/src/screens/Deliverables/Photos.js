@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Table } from "reactstrap";
+import { Table, Button } from "reactstrap";
 import "../../assets/css/Profile.css";
 import Heart from "../../assets/Profile/Heart.svg";
 import "../../assets/css/tableRoundHeader.css";
@@ -15,6 +15,9 @@ import {
   getAllTheDeadline,
 } from "../../API/Deliverables";
 import { IoIosArrowRoundDown, IoIosArrowRoundUp } from "react-icons/io";
+import { getAllWhatsappText } from "../../API/Whatsapp";
+import { EditorState, convertFromRaw, convertToRaw } from "draft-js";
+import { Editor } from "react-draft-wysiwyg";
 import { useDispatch } from "react-redux";
 import { GrPowerReset } from "react-icons/gr";
 import CalenderImg from "../../assets/Profile/Calender.svg";
@@ -23,9 +26,10 @@ import { Overlay } from "react-bootstrap";
 import Spinner from "../../components/Spinner";
 import { useLoggedInUser } from "../../config/zStore";
 import RangeCalendarFilter from "../../components/common/RangeCalendarFilter";
-import { groupByClientID } from "./Cinematography";
 import { IoWarning } from "react-icons/io5";
 import { MdPhotoCameraFront } from "react-icons/md";
+import ContentManagementModal from "../../components/ContentManagementModal";
+import { groupByClientID } from "./Cinematography";
 
 const months = [
   "January",
@@ -67,9 +71,14 @@ function Photos() {
   );
   const [yearForData, setYearForData] = useState(new Date().getFullYear());
   const [show, setShow] = useState(false);
-  const toggle = () => {
-    setShow(!show);
-  };
+  const toggle = () => setShow(!show);
+  const [editorState, setEditorState] = useState({
+    albumTextGetImmutable: EditorState.createEmpty(),
+    cinematographyTextGetImmutable: EditorState.createEmpty(),
+    _id: null,
+  });
+  const [contentModalOpen, setContentModalOpen] = useState(false);
+  const [selectedDeliverable, setSelectedDeliverable] = useState(null);
   const target = useRef(null);
   const fetchData = async () => {
     try {
@@ -82,7 +91,7 @@ function Photos() {
       if (currentUser?.rollSelect !== "Client") {
         const res = await getEditors();
         setEditors(
-          res.editors.filter((user) => user.subRole.includes("Photo Editor"))
+          res.editors
         );
       }
       const deadline = await getAllTheDeadline();
@@ -429,8 +438,6 @@ function Photos() {
               <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
               <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
               <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
-              <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
-              <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
             </tr>
           );
         } else if (currentUser?.rollSelect === "Client") {
@@ -465,6 +472,19 @@ function Photos() {
       }
     }
   };
+
+  const handleContentManage = (deliverable) => {
+    setSelectedDeliverable(deliverable);
+    setContentModalOpen(true);
+  };
+
+  const toggleContentModal = () => {
+    setContentModalOpen(!contentModalOpen);
+    if (contentModalOpen) {
+      setSelectedDeliverable(null);
+    }
+  };
+
   return (
     <>
       <ClientHeader
@@ -549,6 +569,7 @@ function Photos() {
                     <th className="tableBody">Editor Deadline</th>
                     <th className="tableBody">Status</th>
                     <th className="tableBody">Delivery URL</th>
+                    <th className="tableBody">Content Management</th>
                     <th className="tableBody">Save</th>
                   </tr>
                 ) : currentUser?.rollSelect === "Manager" ? (
@@ -577,11 +598,13 @@ function Photos() {
                     <th className="tableBody">Client Deadline</th>
                     <th className="tableBody">Editor Deadline</th>
                     <th className="tableBody">First Delivery Date</th>
-                    <th className="tableBody">Final Delivery Date</th>
+                    <th className="tableBody">Completion Date</th>
                     <th className="tableBody">Status</th>
-                    <th className="tableBody">Delivered Url</th>
+                
+                   
                     <th className="tableBody">Client Revisions</th>
                     <th className="tableBody">Client Ratings</th>
+                    <th className="tableBody">Content Management</th>
                     <th className="tableBody">Save</th>
                   </tr>
                 ) : currentUser?.rollSelect === "Client" ? (
@@ -611,9 +634,10 @@ function Photos() {
 
                     <th className="tableBody">Status</th>
 
-                    <th className="tableBody">Delivered Url</th>
+                    
                     <th className="tableBody">Booking Revisions</th>
                     <th className="tableBody">Booking Ratings</th>
+                    <th className="tableBody">Content Management</th>
                     <th className="tableBody">Save</th>
                   </tr>
                 ) : null}
@@ -898,32 +922,19 @@ function Photos() {
                             />
                           </td>
 
-                          <td
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                            }}
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                          >
-                            {deliverable.link ? (
-                              <>
-                                <a href={deliverable.link} target="_blank">
-                                  View
-                                </a>
-                              </>
-                            ) : (
-                              <>Not Given</>
-                            )}
-                          </td>
+                        
 
-                          <td
+                         <td
                             style={{
                               paddingTop: "15px",
                               paddingBottom: "15px",
                             }}
                             className="tableBody tablePlaceContent"
                           >
-                            {" "}
+                            {deliverable?.clientRevision
+                              ? deliverable?.clientRevision
+                              : "0"}
+                            {/* {" "}
                             <Select
                               value={
                                 deliverable?.clientRevision
@@ -952,7 +963,7 @@ function Photos() {
                                 { value: 6, label: 6 },
                               ]}
                               required
-                            />
+                            /> */}
                           </td>
                           <td
                             style={{
@@ -990,6 +1001,22 @@ function Photos() {
                               ]}
                               required
                             />
+                          </td>
+                          <td
+                            className="tableBody Text14Semi primary2 tablePlaceContent"
+                            style={{
+                              paddingTop: "15px",
+                              paddingBottom: "15px",
+                            }}
+                          >
+                            <Button
+                              color="primary"
+                              size="sm"
+                              onClick={() => handleContentManage(deliverable)}
+                              style={{ fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}
+                            >
+                              Manage Content
+                            </Button>
                           </td>
                           <td
                             className="tableBody Text14Semi primary2 tablePlaceContent"
@@ -1145,23 +1172,7 @@ function Photos() {
                             {deliverable?.status}
                           </td>
 
-                          <td
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                            }}
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                          >
-                            {deliverable.link ? (
-                              <>
-                                <a href={deliverable.link} target="_blank">
-                                  View
-                                </a>
-                              </>
-                            ) : (
-                              <>Not Given</>
-                            )}
-                          </td>
+                          
                           <td
                             style={{
                               paddingTop: "15px",
@@ -1209,6 +1220,22 @@ function Photos() {
                               ]}
                               required
                             />
+                          </td>
+                          <td
+                            className="tableBody Text14Semi primary2 tablePlaceContent"
+                            style={{
+                              paddingTop: "15px",
+                              paddingBottom: "15px",
+                            }}
+                          >
+                            <Button
+                              color="primary"
+                              size="sm"
+                              onClick={() => handleContentManage(deliverable)}
+                              style={{ fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}
+                            >
+                              Manage Content
+                            </Button>
                           </td>
                           <td
                             className="tableBody Text14Semi primary2 tablePlaceContent"
@@ -1298,7 +1325,7 @@ function Photos() {
                                 deliverable.status === "In Progress") && (
                                 <IoWarning className="text-danger fs-5 me-2" />
                               )}
-                            {deliverable?.companyDeadline}
+                            {deliverable.companyDeadline ?  deliverable?.companyDeadline : 'Not Set'}
                           </td>
                           <td
                             style={{
@@ -1309,6 +1336,7 @@ function Photos() {
                           >
                             {deliverable?.status}
                           </td>
+                          
                           <td
                             className="tableBody Text14Semi primary2 tablePlaceContent"
                             style={{
@@ -1316,21 +1344,14 @@ function Photos() {
                               paddingBottom: "15px",
                             }}
                           >
-                            <input
-                              type="text"
-                              name="link"
-                              className="p-1"
-                              style={{ width: "230px" }}
-                              onChange={(e) => {
-                                const updatedDeliverables = [
-                                  ...deliverablesForShow,
-                                ];
-                                updatedDeliverables[index].link =
-                                  e.target.value;
-                                setDeliverablesForShow(updatedDeliverables);
-                              }}
-                              value={deliverable?.link || ""}
-                            />
+                            <Button
+                              color="primary"
+                              size="sm"
+                              onClick={() => handleContentManage(deliverable)}
+                              style={{ fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}
+                            >
+                              Manage Content
+                            </Button>
                           </td>
                           <td
                             className="tableBody Text14Semi primary2 tablePlaceContent"
@@ -1392,6 +1413,14 @@ function Photos() {
         >
           <div class="spinner"></div>
         </div>
+      )}
+      {contentModalOpen && (
+        <ContentManagementModal
+          isOpen={contentModalOpen}
+          toggle={toggleContentModal}
+          deliverableId={selectedDeliverable?._id}
+          deliverableName={selectedDeliverable?.deliverableName}
+        />
       )}
     </>
   );

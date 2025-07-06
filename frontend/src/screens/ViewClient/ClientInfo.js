@@ -306,10 +306,14 @@ function ClientInfo() {
             <th>Long Films</th>
             <th>Reels</th>
             <th>Promo</th>
-            <th>Payment Status</th>
-            {clientData?.paymentStatus === "Pending" && <th>Pending Amount</th>}
-
-            <th>Project Status</th>
+            {currentUser?.rollSelect !== "Client" &&
+              (
+                <>
+                  <th>Payment Status</th>
+                  {clientData?.paymentStatus === "Pending" && <th>Pending Amount</th>}
+                  <th>Project Status</th>
+                </>
+              )}
             <th>Client Suggestion</th>
             <th>Action</th>
           </tr>
@@ -340,10 +344,10 @@ function ClientInfo() {
               {" "}
               {clientData?.phoneNumbers
                 ? clientData?.phoneNumbers.map((phoneObj) => (
-                    <p>
-                      {phoneObj.belongsTo}: +{phoneObj.number}
-                    </p>
-                  ))
+                  <p>
+                    {phoneObj.belongsTo}: +{phoneObj.number}
+                  </p>
+                ))
                 : clientData?.phoneNumber && "+" + clientData?.phoneNumber}
             </td>
 
@@ -389,17 +393,21 @@ function ClientInfo() {
                 )?.length
               }
             </td>
-            <td className="textPrimary fs-6 tablePlaceContent">
-              {clientData?.paymentStatus}
-            </td>
-            {clientData?.paymentStatus === "Pending" && (
-              <td className="textPrimary fs-6 tablePlaceContent">
-                {clientData?.pendingAmount}
-              </td>
+            {currentUser?.rollSelect !== "Client" && (
+              <>
+                <td className="textPrimary fs-6 tablePlaceContent">
+                  {clientData?.paymentStatus}
+                </td>
+                {clientData?.paymentStatus === "Pending" && (
+                  <td className="textPrimary fs-6 tablePlaceContent">
+                    {clientData?.pendingAmount}
+                  </td>
+                )}
+                <td className="textPrimary fs-6 tablePlaceContent">
+                  {clientData?.projectStatus}
+                </td>
+              </>
             )}
-            <td className="textPrimary fs-6 tablePlaceContent">
-              {clientData?.projectStatus}
-            </td>
             <td className="textPrimary fs-6 tablePlaceContent">
               {clientData?.suggestion}
             </td>
@@ -688,7 +696,7 @@ function ClientInfo() {
                   name="isWedding"
                   style={{ width: "16px", height: "16px" }}
                   checked={newEvent?.isWedding}
-                  // disabled={weddingAssigned}
+                // disabled={weddingAssigned}
                 />
               </Col>
               {eventOptionObjectKeys.map((Objkey) => (
@@ -702,9 +710,9 @@ function ClientInfo() {
                       value={
                         newEvent?.[Objkey]
                           ? {
-                              value: newEvent?.[Objkey],
-                              label: newEvent?.[Objkey],
-                            }
+                            value: newEvent?.[Objkey],
+                            label: newEvent?.[Objkey],
+                          }
                           : null
                       }
                       name={Objkey}
@@ -856,7 +864,7 @@ function ClientInfo() {
                   name="isWedding"
                   style={{ width: "16px", height: "16px" }}
                   checked={eventToEdit?.isWedding}
-                  // disabled={weddingAssigned}
+                // disabled={weddingAssigned}
                 />
               </Col>
               {eventOptionObjectKeys.map((Objkey) => (
@@ -870,9 +878,9 @@ function ClientInfo() {
                       value={
                         eventToEdit?.[Objkey]
                           ? {
-                              value: eventToEdit?.[Objkey],
-                              label: eventToEdit?.[Objkey],
-                            }
+                            value: eventToEdit?.[Objkey],
+                            label: eventToEdit?.[Objkey],
+                          }
                           : null
                       }
                       name={Objkey}
@@ -1061,9 +1069,9 @@ function ClientInfo() {
                       value={
                         editedClient?.bookingStatus
                           ? {
-                              value: editedClient?.bookingStatus,
-                              label: editedClient?.bookingStatus,
-                            }
+                            value: editedClient?.bookingStatus,
+                            label: editedClient?.bookingStatus,
+                          }
                           : null
                       }
                       name="bookingStatus"
@@ -1095,9 +1103,9 @@ function ClientInfo() {
                       value={
                         editedClient?.paymentStatus
                           ? {
-                              value: editedClient?.paymentStatus,
-                              label: editedClient?.paymentStatus,
-                            }
+                            value: editedClient?.paymentStatus,
+                            label: editedClient?.paymentStatus,
+                          }
                           : null
                       }
                       name="paymentStatus"
@@ -1129,9 +1137,9 @@ function ClientInfo() {
                       value={
                         editedClient?.projectStatus
                           ? {
-                              value: editedClient?.projectStatus,
-                              label: editedClient?.projectStatus,
-                            }
+                            value: editedClient?.projectStatus,
+                            label: editedClient?.projectStatus,
+                          }
                           : null
                       }
                       name="paymentStatus"
@@ -1207,46 +1215,46 @@ function ClientInfo() {
 
               {(editedClient?.preWeddingVideos ||
                 editedClient?.preWeddingPhotos) && (
-                <>
-                  {deliverablePreWeddingOptionObjectKeys.map((Objkey) => (
-                    <Col xl="6" sm="6" className="p-2">
-                      <div className="mt25">
-                        <div
-                          className="Text16N"
-                          style={{ marginBottom: "6px" }}
-                        >
-                          {deliverableOptionsKeyValues &&
-                            deliverableOptionsKeyValues[Objkey].label}
-                        </div>
-                        <Select
-                          value={
-                            editedClient?.["preWed" + Objkey] !== null
-                              ? {
+                  <>
+                    {deliverablePreWeddingOptionObjectKeys.map((Objkey) => (
+                      <Col xl="6" sm="6" className="p-2">
+                        <div className="mt25">
+                          <div
+                            className="Text16N"
+                            style={{ marginBottom: "6px" }}
+                          >
+                            {deliverableOptionsKeyValues &&
+                              deliverableOptionsKeyValues[Objkey].label}
+                          </div>
+                          <Select
+                            value={
+                              editedClient?.["preWed" + Objkey] !== null
+                                ? {
                                   value: editedClient?.["preWed" + Objkey],
                                   label: editedClient?.["preWed" + Objkey],
                                 }
-                              : null
-                          }
-                          name={"preWed" + Objkey}
-                          onChange={(selected) => {
-                            setEditedClient({
-                              ...editedClient,
-                              ["preWed" + Objkey]: selected?.value,
-                            });
-                          }}
-                          className="w-100"
-                          styles={customStyles}
-                          options={
-                            deliverableOptionsKeyValues &&
-                            deliverableOptionsKeyValues[Objkey].values
-                          }
-                          required
-                        />
-                      </div>
-                    </Col>
-                  ))}
-                </>
-              )}
+                                : null
+                            }
+                            name={"preWed" + Objkey}
+                            onChange={(selected) => {
+                              setEditedClient({
+                                ...editedClient,
+                                ["preWed" + Objkey]: selected?.value,
+                              });
+                            }}
+                            className="w-100"
+                            styles={customStyles}
+                            options={
+                              deliverableOptionsKeyValues &&
+                              deliverableOptionsKeyValues[Objkey].values
+                            }
+                            required
+                          />
+                        </div>
+                      </Col>
+                    ))}
+                  </>
+                )}
               <p className="text16N fs-5 fw-bolder">Deliverables</p>
 
               {editedClient?.events?.length > 0 && (
@@ -1327,9 +1335,9 @@ function ClientInfo() {
                                           value={
                                             albumValue?.length > 0
                                               ? {
-                                                  value: albumValue,
-                                                  label: albumValue,
-                                                }
+                                                value: albumValue,
+                                                label: albumValue,
+                                              }
                                               : null
                                           }
                                           name={`album${i + 1}`}
@@ -1429,7 +1437,7 @@ function ClientInfo() {
                               {deliverableObj?.albums?.length >= 1 &&
                                 deliverableObj?.albums[0] !== "" &&
                                 deliverableObj?.albums[0] !==
-                                  "Not included" && (
+                                "Not included" && (
                                   <div
                                     className="fs-3 mt-4 mx-1 d-flex justify-content-center align-items-center"
                                     onClick={() => {
@@ -1478,9 +1486,9 @@ function ClientInfo() {
                                   value={
                                     deliverableObj?.[Objkey]
                                       ? {
-                                          value: deliverableObj?.[Objkey],
-                                          label: deliverableObj?.[Objkey],
-                                        }
+                                        value: deliverableObj?.[Objkey],
+                                        label: deliverableObj?.[Objkey],
+                                      }
                                       : null
                                   }
                                   name={Objkey}

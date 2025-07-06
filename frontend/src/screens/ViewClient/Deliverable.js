@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { Table } from "reactstrap";
+import { Table, Button } from "reactstrap";
 import "../../assets/css/Profile.css";
 import { getClientById } from "../../API/Client";
 import { getAllTheDeadline } from "../../API/Deliverables";
 import { useParams } from "react-router-dom";
 import dayjs from "dayjs";
-
+import ContentManagementModal from '../../components/ContentManagementModal';
 
 function Deliverable(props) {
   const { clientId } = useParams();
@@ -13,6 +13,8 @@ function Deliverable(props) {
   const [otherDeliverables, setOtherDeliverables] = useState(null);
   const [weddingDate, setWeddingDate] = useState(null);
   const [deadlineDays, setDeadlineDays] = useState([]);
+  const [contentModalOpen, setContentModalOpen] = useState(false);
+  const [selectedDeliverable, setSelectedDeliverable] = useState(null);
 
   const getIdData = async () => {
     try {
@@ -70,7 +72,17 @@ function Deliverable(props) {
     return "Album: " + name
   }
 
+  const handleContentManage = (deliverable) => {
+    setSelectedDeliverable(deliverable);
+    setContentModalOpen(true);
+  };
 
+  const toggleContentModal = () => {
+    setContentModalOpen(!contentModalOpen);
+    if (contentModalOpen) {
+      setSelectedDeliverable(null);
+    }
+  };
 
   return (
     <div>
@@ -99,6 +111,7 @@ function Deliverable(props) {
                 <th>First Delivery Date</th>
                 <th>Final Delivery Date</th>
                 <th>Client Rating</th>
+                <th>Manage Content</th>
               </tr>
             </thead>
             <tbody
@@ -110,22 +123,24 @@ function Deliverable(props) {
               }}
             >
               {preWedDeliverables.map((deliverable, i) => {
-
-
                 return (
-                  <tr>
+                  <tr key={deliverable._id}>
                     <td className="textPrimary Text14Semi tablePlaceContent">{deliverable?.deliverableName}</td>
                     <td className="textPrimary Text14Semi tablePlaceContent" >{deliverable?.editor?.firstName || 'Not Assigned'}</td>
                     <td className="textPrimary Text14Semi tablePlaceContent" >{dayjs(deliverable?.date).format('DD-MMM-YYYY')}</td>
                     <td className="textPrimary Text14Semi tablePlaceContent" > {dayjs(new Date(deliverable?.date).setDate(new Date(deliverable.date).getDate() - getrelevantDeadline(deliverable?.deliverableName))).format('DD-MMM-YYYY')}</td>
                     <td className="textPrimary Text14Semi tablePlaceContent" >{deliverable?.status || 'Pending'}</td>
                     <td className="textPrimary Text14Semi tablePlaceContent" >{deliverable?.firstDeliveryDate ? dayjs(deliverable?.firstDeliveryDate).format('DD-MMM-YYYY') : 'Not Assigned'}</td>
-                    <td className="textPrimary Text14Semi tablePlaceContent" >{deliverable?.finalDeliverDate ? dayjs(deliverable?.finalDeliveryDate).format('DD-MMM-YYYY') : 'Not Assigned'}</td>
+                    <td className="textPrimary Text14Semi tablePlaceContent" >{deliverable?.finalDeliverDate ? dayjs(deliverable?.finalDeliverDate).format('DD-MMM-YYYY') : 'Not Assigned'}</td>
                     <td className="textPrimary Text14Semi tablePlaceContent" >{deliverable?.clientRating || 'Not Assigned'}</td>
+                    <td>
+                      <Button color="primary" size="sm" onClick={() => handleContentManage(deliverable)}>
+                        Manage Content
+                      </Button>
+                    </td>
                   </tr>
                 )
               })}
-
             </tbody>
           </Table>
         </div>
@@ -156,6 +171,7 @@ function Deliverable(props) {
                 <th>First Delivery Date</th>
                 <th>Final Delivery Date</th>
                 <th>Client Rating</th>
+                <th>Manage Content</th>
               </tr>
             </thead>
             <tbody
@@ -168,7 +184,7 @@ function Deliverable(props) {
             >
               {otherDeliverables.map((deliverable, i) => {
                 return (
-                  <tr>
+                  <tr key={deliverable._id}>
                     <td className="textPrimary Text14Semi tablePlaceContent" >{deliverable?.isAlbum ? 'Album : ' + deliverable.deliverableName : deliverable?.deliverableName}</td>
                     <td className="textPrimary Text14Semi tablePlaceContent" >{deliverable?.editor?.firstName || 'Not Assigned'}</td>
                     <td className="textPrimary Text14Semi tablePlaceContent" >{dayjs(deliverable?.date).format('DD-MMM-YYYY')}</td>
@@ -177,15 +193,26 @@ function Deliverable(props) {
                     <td className="textPrimary Text14Semi tablePlaceContent" >{deliverable?.firstDeliveryDate ? dayjs(deliverable?.firstDeliveryDate).format('DD-MMM-YYYY') : 'Not Assigned'}</td>
                     <td className="textPrimary Text14Semi tablePlaceContent" >{deliverable?.finalDeliveryDate ? dayjs(deliverable?.finalDeliveryDate).format('DD-MMM-YYYY') : 'Not Assigned'}</td>
                     <td className="textPrimary Text14Semi tablePlaceContent" >{deliverable?.clientRating || 'Not Assigned'}</td>
+                    <td>
+                      <Button color="primary" size="sm" onClick={() => handleContentManage(deliverable)}>
+                        Manage Content
+                      </Button>
+                    </td>
                   </tr>
                 )
               })}
-
             </tbody>
           </Table>
         </div>
       )}
-
+      {contentModalOpen && selectedDeliverable && (
+        <ContentManagementModal
+          isOpen={contentModalOpen}
+          toggle={toggleContentModal}
+          deliverableId={selectedDeliverable?._id}
+          deliverableName={selectedDeliverable?.deliverableName}
+        />
+      )}
     </div>
   );
 }

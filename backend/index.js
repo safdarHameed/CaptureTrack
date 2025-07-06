@@ -18,6 +18,7 @@ const dotenv = require('dotenv');
 const bodyParser = require('body-parser');
 const eventRouter = require('./Routes/EventRouter');
 const deliverableRouter = require('./Routes/deliverableRouter');
+const deliverableContentRouter = require('./Routes/deliverableContentRoutes');
 const BackupRouter = require("./Routes/Backup")
 const { applyBackupSchedule } = require('./utils/backupSchedule');
 const ClientModel = require('./models/ClientModel');
@@ -62,6 +63,7 @@ app.use("/", userRouter);
 app.use(clientRouter);
 app.use(eventRouter);
 app.use(deliverableRouter);
+app.use('/deliverable-content', deliverableContentRouter);
 app.use(notificationRouter);
 app.use(DeadlineDaysRouter);
 app.use('/', AttendenceRouter);

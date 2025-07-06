@@ -1,5 +1,5 @@
 import React, { useCallback, useRef, useState } from "react";
-import { Table } from "reactstrap";
+import { Table, Button } from "reactstrap";
 import "../../assets/css/Profile.css";
 import Heart from "../../assets/Profile/Heart.svg";
 import "../../assets/css/tableRoundHeader.css";
@@ -30,6 +30,7 @@ import RangeCalendarFilter from "../../components/common/RangeCalendarFilter";
 import { groupByClientID } from "./Cinematography";
 import { IoWarning } from "react-icons/io5";
 import { MdPhotoCameraFront } from "react-icons/md";
+import ContentManagementModal from "../../components/ContentManagementModal";
 
 const months = [
   "January",
@@ -99,6 +100,8 @@ function Albums(props) {
   );
   const [yearForData, setYearForData] = useState(new Date().getFullYear());
   const [show, setShow] = useState(false);
+  const [contentModalOpen, setContentModalOpen] = useState(false);
+  const [selectedDeliverable, setSelectedDeliverable] = useState(null);
   const toggle = () => {
     setShow(!show);
   };
@@ -141,7 +144,7 @@ function Albums(props) {
       if (currentUser?.rollSelect !== "Client") {
         const res = await getEditors();
         setEditors(
-          res.editors.filter((user) => user.subRole.includes("Photo Editor"))
+          res.editors
         );
       }
 
@@ -453,7 +456,6 @@ function Albums(props) {
               <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
               <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
               <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
-              <td style={{ backgroundColor: "rgb(102, 109, 255)" }}></td>
             </tr>
           );
         }  else if (currentUser?.rollSelect === "Client") {
@@ -488,6 +490,19 @@ function Albums(props) {
       }
     }
   };
+
+  const handleContentManage = (deliverable) => {
+    setSelectedDeliverable(deliverable);
+    setContentModalOpen(true);
+  };
+
+  const toggleContentModal = () => {
+    setContentModalOpen(!contentModalOpen);
+    if (contentModalOpen) {
+      setSelectedDeliverable(null);
+    }
+  };
+
   return (
     <>
       <ClientHeader
@@ -572,7 +587,8 @@ function Albums(props) {
                     <th className="tableBody">Editor</th>
                     <th className="tableBody">Editor Deadline</th>
                     <th className="tableBody">Status</th>
-                    <th className="tableBody">Delivery URL</th>
+                    
+                    <th className="tableBody">Content Management</th>
                     <th className="tableBody">Save</th>
                   </tr>
                 ) : currentUser?.rollSelect === "Manager" ? (
@@ -601,11 +617,12 @@ function Albums(props) {
                     <th className="tableBody">Client Deadline</th>
                     <th className="tableBody">Editor Deadline</th>
                     <th className="tableBody">First Delivery Date</th>
-                    <th className="tableBody">Final Delivery Date</th>
+                    <th className="tableBody">Completion Date</th>
                     <th className="tableBody">Status</th>
-                    <th className="tableBody">Action</th>
-                    <th className="tableBody">Delivered Url</th>
+              
+                    <th className="tableBody">Client Revisions</th>
                     <th className="tableBody">Client Ratings</th>
+                    <th className="tableBody">Content Management</th>
                     <th className="tableBody">Save</th>
                   </tr>
                 ) : currentUser?.rollSelect === "Client" ? (
@@ -635,9 +652,10 @@ function Albums(props) {
 
                     <th className="tableBody">Status</th>
 
-                    <th className="tableBody">Delivered Url</th>
+                
                     <th className="tableBody">Booking Revisions</th>
                     <th className="tableBody">Booking Ratings</th>
+                    <th className="tableBody">Content Management</th>
                     <th className="tableBody">Save</th>
                   </tr>
                 ) : null}
@@ -923,37 +941,47 @@ function Albums(props) {
                               required
                             />
                           </td>
-                          <td
-                            onClick={() =>
-                              openWhatsAppChat(
-                                deliverable.client.phoneNumber,
-                                extractText()
-                              )
-                            }
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                            }}
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                          >
-                            Send Reminder
-                          </td>
+                          
                           <td
                             style={{
                               paddingTop: "15px",
                               paddingBottom: "15px",
                             }}
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
+                            className="tableBody tablePlaceContent"
                           >
-                            {deliverable.link ? (
-                              <>
-                                <a href={deliverable.link} target="_blank">
-                                  View
-                                </a>
-                              </>
-                            ) : (
-                              <>Not Given</>
-                            )}
+                            {deliverable?.clientRevision
+                              ? deliverable?.clientRevision
+                              : "0"}
+                            {/* {" "}
+                            <Select
+                              value={
+                                deliverable?.clientRevision
+                                  ? {
+                                      value: deliverable?.clientRevision,
+                                      label: deliverable?.clientRevision,
+                                    }
+                                  : null
+                              }
+                              name="clientRevision"
+                              onChange={(selected) => {
+                                const updatedDeliverables = [
+                                  ...deliverablesForShow,
+                                ];
+                                updatedDeliverables[index].clientRevision =
+                                  selected.value;
+                                setDeliverablesForShow(updatedDeliverables);
+                              }}
+                              styles={customStyles}
+                              options={[
+                                { value: 1, label: 1 },
+                                { value: 2, label: 2 },
+                                { value: 3, label: 3 },
+                                { value: 4, label: 4 },
+                                { value: 5, label: 5 },
+                                { value: 6, label: 6 },
+                              ]}
+                              required
+                            /> */}
                           </td>
                           <td
                             style={{
@@ -991,6 +1019,22 @@ function Albums(props) {
                               ]}
                               required
                             />
+                          </td>
+                          <td
+                            className="tableBody Text14Semi primary2 tablePlaceContent"
+                            style={{
+                              paddingTop: "15px",
+                              paddingBottom: "15px",
+                            }}
+                          >
+                            <Button
+                              color="primary"
+                              size="sm"
+                              onClick={() => handleContentManage(deliverable)}
+                              style={{ fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}
+                            >
+                              Manage Content
+                            </Button>
                           </td>
                           <td
                             className="tableBody Text14Semi primary2 tablePlaceContent"
@@ -1145,23 +1189,7 @@ function Albums(props) {
                             {deliverable?.status}
                           </td>
 
-                          <td
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                            }}
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                          >
-                            {deliverable.link ? (
-                              <>
-                                <a href={deliverable.link} target="_blank">
-                                  View
-                                </a>
-                              </>
-                            ) : (
-                              <>Not Given</>
-                            )}
-                          </td>
+                          
                           <td
                             style={{
                               paddingTop: "15px",
@@ -1209,6 +1237,22 @@ function Albums(props) {
                               ]}
                               required
                             />
+                          </td>
+                          <td
+                            className="tableBody Text14Semi primary2 tablePlaceContent"
+                            style={{
+                              paddingTop: "15px",
+                              paddingBottom: "15px",
+                            }}
+                          >
+                            <Button
+                              color="primary"
+                              size="sm"
+                              onClick={() => handleContentManage(deliverable)}
+                              style={{ fontSize: '0.75rem', padding: '0.25rem 0.5rem' }}
+                            >
+                              Manage Content
+                            </Button>
                           </td>
                           <td
                             className="tableBody Text14Semi primary2 tablePlaceContent"
@@ -1298,7 +1342,7 @@ function Albums(props) {
                                 deliverable.status === "In Progress") && (
                                 <IoWarning className="text-danger fs-5 me-2" />
                               )}
-                            {deliverable?.companyDeadline}
+                            { deliverable.companyDeadline ? deliverable?.companyDeadline : 'Not Set'}
                           </td>
                           <td
                             style={{
@@ -1309,29 +1353,7 @@ function Albums(props) {
                           >
                             {deliverable?.status}
                           </td>
-                          <td
-                            className="tableBody Text14Semi primary2 tablePlaceContent"
-                            style={{
-                              paddingTop: "15px",
-                              paddingBottom: "15px",
-                            }}
-                          >
-                            <input
-                              type="text"
-                              name="link"
-                              className="p-1"
-                              style={{ width: "230px" }}
-                              onChange={(e) => {
-                                const updatedDeliverables = [
-                                  ...deliverablesForShow,
-                                ];
-                                updatedDeliverables[index].link =
-                                  e.target.value;
-                                setDeliverablesForShow(updatedDeliverables);
-                              }}
-                              value={deliverable?.link || ""}
-                            />
-                          </td>
+                         
                           <td
                             className="tableBody Text14Semi primary2 tablePlaceContent"
                             style={{
@@ -1392,6 +1414,14 @@ function Albums(props) {
         >
           <div className="spinner"></div>
         </div>
+      )}
+      {contentModalOpen && (
+        <ContentManagementModal
+          isOpen={contentModalOpen}
+          toggle={toggleContentModal}
+          deliverableId={selectedDeliverable?._id}
+          deliverableName={selectedDeliverable?.deliverableName}
+        />
       )}
     </>
   );

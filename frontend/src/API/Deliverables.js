@@ -132,6 +132,17 @@ export const updateDeliverable = async (deliverable) => {
   }
 };
 
+export const incrementDeliverableRevision = async (deliverableId) => {
+  try {
+    const response = await axios.post(BASE_URL + "/increment-deliverable-revision", {
+      deliverableId,
+    });
+    return response.data;
+  } catch (error) {
+    console.log('Error incrementing deliverable revision:', error);
+    throw error;
+  }
+};
 
 export const getEditorsData = async (
   page,

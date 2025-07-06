@@ -10,8 +10,8 @@ const jwt = require("jsonwebtoken");
 const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: {
-    user: "naumanahmed449@gmail.com",
-    pass: "vils yuht uyla xrov",
+    user: "capturetrack.mail@gmail.com",
+    pass: "yyjm fjye aslu rjcj",
   },
 });
 
@@ -282,10 +282,10 @@ const uploadFiles = async (req, res) => {
 };
 const RegisterPostRequest = async (req, res) => {
   try {
-    const { firstName, lastName, email, phoneNo, password : actualPass, rollSelect, googleToken : actualGoogleToken } = req.body;
+    const { firstName, lastName, email, phoneNo, password: actualPass, rollSelect, googleToken: actualGoogleToken } = req.body;
     const existEmail = await userSchema.findOne({ email: email });
     console.log(req.body);
-    
+
     if (existEmail) {
       if (existEmail.googleToken) {
         res.status(400).json({
@@ -352,7 +352,7 @@ const SignInPostRequest = async (req, res) => {
       password: req.body.password,
     });
     console.log(loginUser);
-    
+
     if (loginUser) {
       // Check account status
       if (loginUser.accountRequest) {
@@ -398,7 +398,6 @@ const verifyEmail = async (req, res) => {
       const password = generatePassword();
       user.password = password;
       const mailOptions = {
-        from: "safdarstudent@gmail.com",
         to: user.email,
         subject: "Your New Password",
         html: `

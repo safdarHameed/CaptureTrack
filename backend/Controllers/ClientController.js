@@ -45,7 +45,7 @@ const AddClientFunction = async (req, res) => {
         .reduce((max, current) => (max > current ? max : current));
       const forEvents = deliverable.forEvents.map((index) => eventIds[index]);
       const numberInDeliverables = deliverable.number;
-      console.log(latestEventDate);
+
 
       const photosDeliverable = new deliverableModel({
         client: client._id,
@@ -1372,7 +1372,7 @@ async function handleAlbumUpdate(
 const getClients = async (req, res) => {
   try {
     const { startDate, endDate, filterClient, clientUserId } = req.query;
-    console.log("Get Client", startDate, endDate, filterClient);
+   
     if (
       filterClient !== "null" &&
       filterClient !== "undefined" &&
@@ -1403,8 +1403,7 @@ const getClients = async (req, res) => {
           },
         })
         .populate("userID");
-      console.log(client);
-
+     
       res.status(200).json({ hasMore: false, data: [client] });
     } else {
       const query = clientUserId
@@ -1498,7 +1497,7 @@ const getAllClients = async (req, res) => {
 const getPreWedClients = async (req, res) => {
   try {
     const { startDate, endDate, clientUserId } = req.query;
-    console.log('pre weds', clientUserId);
+  
     
     const query = clientUserId
       ? {
@@ -1608,7 +1607,7 @@ const adddatesinClients = async () => {
     client.dates = clientDates;
     await ClientModel.findByIdAndUpdate(client._id, client);
   });
-  console.log("added dates in clients");
+
 };
 
 module.exports = {

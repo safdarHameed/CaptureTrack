@@ -1,0 +1,354 @@
+.content-management-modal .modal-xl {
+  max-width: 1200px;
+}
+
+.upload-section {
+  background-color: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  border: 2px dashed #dee2e6;
+}
+
+.upload-section h6 {
+  color: #495057;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.selected-files {
+  background-color: #e9ecef;
+  padding: 8px 12px;
+  border-radius: 4px;
+  border-left: 4px solid #007bff;
+}
+
+.content-table {
+  margin-top: 20px;
+}
+
+.content-table h6 {
+  color: #495057;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.file-icon {
+  font-size: 1.2em;
+  min-width: 24px;
+}
+
+.file-name {
+  font-weight: 500;
+  color: #495057;
+  word-break: break-word;
+}
+
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.action-buttons .btn {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.table th {
+  background-color: #f8f9fa;
+  border-color: #dee2e6;
+  font-weight: 600;
+  color: #495057;
+}
+
+.table td {
+  vertical-align: middle;
+  border-color: #dee2e6;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.375rem 0.75rem;
+}
+
+.modal-header {
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.modal-header h5 {
+  color: #495057;
+  font-weight: 600;
+}
+
+.modal-body {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.table-responsive {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Status badge colors */
+.badge-success {
+  background-color: #28a745;
+}
+
+.badge-warning {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.badge-info {
+  background-color: #17a2b8;
+}
+
+.badge-secondary {
+  background-color: #6c757d;
+}
+
+/* File type badges */
+.badge-secondary {
+  background-color: #6c757d;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .action-buttons .btn {
+    width: 100%;
+    margin-bottom: 2px;
+  }
+  
+  .file-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  
+  .table-responsive {
+    font-size: 0.875rem;
+  }
+}
+
+/* Loading state */
+.text-center {
+  padding: 40px;
+  color: #6c757d;
+}
+
+/* Empty state */
+.text-muted {
+  padding: 40px;
+  font-style: italic;
+}
+
+/* Form controls */
+.form-control {
+  border-radius: 4px;
+  border: 1px solid #ced4da;
+}
+
+.form-control:focus {
+  border-color: #80bdff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Button styles */
+.btn-primary {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+  border-color: #0056b3;
+}
+
+.btn-success {
+  background-color: #28a745;
+  border-color: #28a745;
+}
+
+.btn-warning {
+  background-color: #ffc107;
+  border-color: #ffc107;
+  color: #212529;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  border-color: #dc3545;
+}
+
+.btn-info {
+  background-color: #17a2b8;
+  border-color: #17a2b8;
+}
+
+/* Modal footer */
+.modal-footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+  padding: 15px 20px;
+}
+
+.content-management-modal .modal-dialog {
+  max-width: 95%;
+  margin: 1.75rem auto;
+}
+
+.content-management-modal .modal-content {
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border: none;
+}
+
+.content-management-modal .modal-header {
+  border-radius: 12px 12px 0 0;
+  border-bottom: none;
+  padding: 1.5rem;
+}
+
+.content-management-modal .modal-body {
+  padding: 2rem;
+}
+
+.content-management-modal .modal-footer {
+  border-radius: 0 0 12px 12px;
+  border-top: none;
+  padding: 1.5rem;
+}
+
+.content-management-modal .table {
+  margin-bottom: 0;
+}
+
+.content-management-modal .table th {
+  border-top: none;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.content-management-modal .table td {
+  vertical-align: middle;
+  padding: 1rem 0.75rem;
+}
+
+.content-management-modal .file-info {
+  min-width: 200px;
+}
+
+.content-management-modal .file-name {
+  word-break: break-word;
+  line-height: 1.2;
+}
+
+.content-management-modal .action-buttons {
+  min-width: 120px;
+}
+
+.content-management-modal .badge {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.content-management-modal .btn {
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.content-management-modal .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.content-management-modal .upload-section {
+  border: 2px dashed #dee2e6;
+  transition: border-color 0.2s ease;
+}
+
+.content-management-modal .upload-section:hover {
+  border-color: #007bff;
+}
+
+.content-management-modal .selected-files {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.content-management-modal .form-control {
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.content-management-modal .form-control:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.content-management-modal .table-hover tbody tr:hover {
+  background-color: rgba(0, 123, 255, 0.05);
+  transform: scale(1.01);
+  transition: all 0.2s ease;
+}
+
+.content-management-modal .spinner-border {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .content-management-modal .modal-dialog {
+    max-width: 98%;
+    margin: 0.5rem auto;
+  }
+  
+  .content-management-modal .modal-body {
+    padding: 1rem;
+  }
+  
+  .content-management-modal .table-responsive {
+    font-size: 0.875rem;
+  }
+  
+  .content-management-modal .action-buttons {
+    min-width: 100px;
+  }
+}
+
+/* Custom scrollbar for table */
+.content-management-modal .table-responsive::-webkit-scrollbar {
+  height: 8px;
+}
+
+.content-management-modal .table-responsive::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.content-management-modal .table-responsive::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.content-management-modal .table-responsive::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+} 
