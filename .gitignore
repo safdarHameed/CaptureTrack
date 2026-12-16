@@ -1,1 +1,12 @@
 node_modules
+
+# Environment files (secrets)
+.env
+.env.*
+
+# User-uploaded files (runtime data)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# OS files
+.DS_Store
